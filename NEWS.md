@@ -1,3 +1,27 @@
+# cimir 0.4.2 (2026-11-23)
+
+Merged pull request #6 (https://github.com/mkoohafkan/cimir/pull/6) by @cbuelo containing changes required to make CIMIR work with the overhaul of the [CIMIS API](https://cimis.water.ca.gov/web-api/rest-api/latest) in June 2026.
+
+Removed 'CIMIS ETo' from both the daily and hourly variables in `dataitems.xlsx`, because these have been 
+removed in the [new CIMIS API](https://cimis.water.ca.gov/web-api/rest-api/latest). 
+(Use `day-asce-eto` or `hly-asce-eto` instead). Updated the dataitems and dataflags internal data objects.
+
+Added `readxl` and `usethis` to Suggests (because they're required to regenerate the data files)
+
+Fixed broken ROxygen links in the documentation for `cimis_compass_to_degrees()` and `cimis_degrees_to_compass()`
+
+deleted ROxygen comments for internal data object 'dataitems' (which was causing an error with devtools::document() because internal data objects can not have help pages).
+
+`basic_query()`: Improved code that traps and reports API errors.
+
+`cimis_data()`: Changed the `prioritizeSCS` URL parameter in the legacy API to [`prefer`](https://cimis.water.ca.gov/web-api/rest-api/latest). No change to the function arguments.
+
+`cimis_station()`: Fixed the JSON flattening expression to work with the new CIMIS API
+
+`cimis_split_query()`: Added `hourly.data` argument which is needed to pass to `cimis_data()`
+
+Made changes to _helper_functions.Rmd and _quickstart.Rmd because you can no longer mix and match hourly and daily variables in the same API call.
+
 # cimir 0.4-1 (2021-02-17)
 
 This patch provides better handling of queries

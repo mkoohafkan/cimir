@@ -1,4 +1,4 @@
-base.url = "https://et.water.ca.gov/api"
+base.url = "https://et.water.ca.gov"
 
 
 # Default CIMIS query items
@@ -7,14 +7,6 @@ default.items = c("day-asce-eto", "day-precip", "day-sol-rad-avg",
   "day-air-tmp-avg", "day-rel-hum-max", "day-rel-hum-min",
   "day-rel-hum-avg", "day-dew-pnt", "day-wind-spd-avg",
   "day-wind-run", "day-soil-tmp-avg")
-
-#' dataitems
-#'
-#' A tibble of data items and their names, classes, and providers.
-#' @docType data
-#' @keywords internal
-"dataitems"
-
 
 #' CIMIS Data Items
 #'
@@ -84,6 +76,8 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #'   day-air-tmp-min, day-air-tmp-avg, day-rel-hum-max,
 #'   day-rel-hum-min, day-rel-hum-avg, day-dew-pnt, day-wind-spd-avg,
 #'   day-wind-run, day-soil-tmp-avg.
+#' @param hourly.data `TRUE` or `FALSE` specifies if querying hourly
+#'   or daily data are being return. The items parameter must match.
 #' @param start.date Specifies the start date. The data format is
 #'   `"yyyy-mm-dd"`.
 #' @param end.date Specifies the end date. The data format is
@@ -107,7 +101,7 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #' @importFrom glue glue
 #' @importFrom stringr str_c str_to_upper
 #' @export
-cimis_data = function(targets, start.date, end.date, items,
+cimis_data = function(targets, start.date, end.date, items, hourly.data = FALSE,
   measure.unit = c("E", "M"), prioritize.SCS = TRUE) {
   if (any(is.na(suppressWarnings(as.numeric(targets))))) {
     target.sep = ";"
@@ -118,19 +112,22 @@ cimis_data = function(targets, start.date, end.date, items,
     items = default.items
   measure.unit = match.arg(str_to_upper(measure.unit), c("E", "M"),
     FALSE)
-  prioritize.SCS = ifelse(prioritize.SCS, "Y", "N")
+  isHourly = ifelse(hourly.data, "true", "false") # TODO: add checking for items
+  #prioritize.SCS = ifelse(prioritize.SCS, "Y", "N")
+  prefer = ifelse(prioritize.SCS, "SCS", "WSN")
   start.date = as.Date(start.date)
   end.date = as.Date(end.date)
   # query
   result = basic_query(
-    glue("{base.url}/data?",
-      "appKey={authenv$appkey}", "&",
-      "targets={str_c(targets, collapse = target.sep)}", "&",
+    glue("{base.url}/StationWeb/GetDataByStationNumber?",
+      "stationNbrs={str_c(targets, collapse = target.sep)}", "&",
       "startDate={start.date}", "&",
       "endDate={end.date}", "&",
       "dataItems={str_c(items, collapse = ',')}", "&",
+      "isHourly={isHourly}", "&",
       "unitOfMeasure={measure.unit}", "&",
-      "prioritizeSCS={prioritize.SCS}"
+      "prefer={prefer}"
+      # "prioritizeSCS={prioritize.SCS}"  deprecated in new API
     )
   )
   bind_records(result)
@@ -151,18 +148,26 @@ cimis_data = function(targets, start.date, end.date, items,
 #'   cimis_zipcode()
 #'   cimis_spatial_zipcode()
 #' }
-#' @importFrom purrr map map_dfr
+#' @importFrom purrr map list_rbind
 #' @importFrom glue glue
-#' @importFrom dplyr as_tibble bind_rows
+#' @importFrom dplyr as_tibble
 #' @export
 cimis_station = function(station) {
   if (missing(station)) {
-    url = glue("{base.url}/station")
+    url = glue("{base.url}/StationWeb/GetAllStations")
   } else {
-    url = glue("{base.url}/station/{station}")
+    url = glue("{base.url}/StationWeb/GetStationByStationNumber?stationNbr={station}")
   }
   result = map(url, basic_query)
-  map_dfr(result, function(s) map_dfr(s$Stations, as_tibble))
+
+  # This no longer works
+  # map_dfr(result, function(s) map_dfr(s$Stations, as_tibble))
+
+  result[[1]]$Stations |>
+    map(\(x) map(x, \(v) if (is.character(v) && length(v) > 1) paste(v, collapse = ",") else v)) |>
+    map(\(x) map(x, function(lst_elem) if (is.list(lst_elem)) unlist(lst_elem) %||% "" else lst_elem)) |>
+    map(as_tibble) |>
+    list_rbind()
 }
 
 
@@ -177,9 +182,9 @@ cimis_station = function(station) {
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = glue("{base.url}/spatialzipcode")
+    url = glue("{base.url}/SpatialWeb/GetAllSpatialZipCodes")
   } else {
-    url = glue("{base.url}/spatialzipcode/{zipcode}")
+    url = glue("{base.url}/SpatialWeb/GetSpatialZipCodeInfoByZipCode?zipCode={zipcode}")
   }
   result = map(url, basic_query)
   map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
@@ -194,9 +199,9 @@ cimis_spatial_zipcode = function(zipcode) {
 #' @export
 cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = glue("{base.url}/stationzipcode")
+    url = glue("{base.url}/StationWeb/GetAllStationsZipCodes")
   } else {
-    url = glue("{base.url}/stationzipcode/{zipcode}")
+    url = glue("{base.url}/StationWeb/GetStatoinZipCodeInfoByZipCode?zipCode={zipcode}")
   }
   result = map(url, basic_query)
   map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
@@ -217,15 +222,22 @@ cimis_zipcode = function(zipcode) {
 basic_query = function(url) {
   if (!is_key_set())
     stop("No API key available. Specify key with \"set_key()\".")
+
   result = curl_fetch_memory(url, handle = cimir_handle())
+
   if (result$status_code != 200L)
     stop("CIMIS query failed with status ",
       parse_headers(result$headers)[1], "\n",
-      parse(text = rawToChar(result$content)), "\n",
+      # The following expression returned an error because result$content was a JSON string
+      # parse(text = rawToChar(result$content)), "\n",
+      ## The following converts result$content to a message for stop()
+      paste(unlist(fromJSON(rawToChar(result$content)), recursive = TRUE), collapse = "\n"), "\n",
       "URL request: ", result$url,
       call. = FALSE)
+
   value = rawToChar(result$content)
   Encoding(value) = "UTF-8"
+
   # check if request was rejected
   if (str_detect(value, "Request Rejected")) {
     stop("The CIMIS API returned an error. ",
@@ -233,6 +245,15 @@ basic_query = function(url) {
       "\n", "CIMIS error message:", "\n",
       value, call. = FALSE)
   }
+
+  # check if an SSL connection could not be established
+  if (str_detect(value, "The SSL connection could not be established")) {
+    stop("The CIMIS API returned an error. It says a SSL connection could not be established. ",
+         "Try again later. \n",
+         "CIMIS error message:", "\n",
+         value, call. = FALSE)
+  }
+
   fromJSON(
     str_replace_all(value, c(":null" = ":[null]",
       ":\\[\\]" = ":\\[\\[\\]\\]")),
@@ -249,6 +270,6 @@ basic_query = function(url) {
 cimir_handle = function() {
   h = new_handle()
   handle_setopt(h, connecttimeout = getOption("cimir.timeout"))
-  handle_setheaders(h, Accept = "application/json")
+  handle_setheaders(h, Accept = "application/json", "Ocp-Apim-Subscription-Key" = glue("{authenv$appkey}"))
   h
 }
