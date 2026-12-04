@@ -17,8 +17,8 @@ vignettes/_quickstart.rmd
 vignettes/_helper_functions.rmd
 vignettes/markdown.rmd
 ^_build_vignette.r$
-^dataitems.xlsx$
-^dataflags.xlsx$
+^dataitems.csv$
+^dataflags.csv$
 ^_build_dataitems.r$
 ^\.github$
 ^_pkgdown\.yml$
