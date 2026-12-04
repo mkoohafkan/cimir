@@ -9,11 +9,18 @@ all.spatial.zipcodes.part = "GetAllSpatialZipCodes"
 all.station.zipcodes.part = "GetAllStationsZipCodes"
 
 # Default CIMIS query items
-default.items = c("day-asce-eto", "day-precip", "day-sol-rad-avg",
+default.daily.items = c("day-asce-eto", "day-precip", "day-sol-rad-avg",
   "day-vap-pres-avg", "day-air-tmp-max", "day-air-tmp-min",
   "day-air-tmp-avg", "day-rel-hum-max", "day-rel-hum-min",
   "day-rel-hum-avg", "day-dew-pnt", "day-wind-spd-avg",
   "day-wind-run", "day-soil-tmp-avg")
+
+default.hourly.items = c("hly-air-tmp", "hly-dew-pnt", "hly-net-rad",
+  "hly-asce-eto", "hly-asce-etr", "hly-precip", "hly-rel-hum",
+  "hly-res-wind", "hly-soil-tmp", "hly-sol-rad", "hly-vap-pres",
+  "hly-wind-dir", "hly-wind-spd")
+
+default.spatial.items = c("day-asce-eto", "day-sol-rad-avg")
 
 #' dataitems
 #'
@@ -51,7 +58,7 @@ cimis_items = function(type = c("Daily", "Hourly")) {
 #'   "Current" or "Former" (pre-1995).
 #' @return a dataframe of data flags.
 #'
-#' @seealso [CIMIS Data Overview - Quality Control](https://cimis.water.ca.gov/Resources.aspx)
+#' @seealso [CIMIS Data Overview - Quality Control](https://cimis.water.ca.gov/resources/data-overview)
 #'
 #' @examples
 #' cimis_flags()
