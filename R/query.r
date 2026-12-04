@@ -23,6 +23,7 @@ default.hourly.items = c("hly-air-tmp", "hly-dew-pnt", "hly-net-rad",
 
 default.spatial.items = c("day-asce-eto", "day-sol-rad-avg")
 
+
 #' dataitems
 #'
 #' A tibble of data items and their names, classes, and providers.
@@ -121,6 +122,7 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #'
 #' @importFrom glue glue
 #' @importFrom stringr str_c str_to_upper str_subset
+#' @importFrom purrr map imap
 #' @export
 cimis_data = function(targets, start.date, end.date, items,
   measure.unit = c("E", "M"), prefer = c("SCS", "WSN")) {
