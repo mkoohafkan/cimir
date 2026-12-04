@@ -24,12 +24,12 @@ default.hourly.items = c("hly-air-tmp", "hly-dew-pnt", "hly-net-rad",
 default.spatial.items = c("day-asce-eto", "day-sol-rad-avg")
 
 
-#' dataitems
-#'
 #' A tibble of data items and their names, classes, and providers.
+#' @name dataitems
 #' @docType data
+#' @noRd
 #' @keywords internal
-"dataitems"
+NULL
 
 
 #' CIMIS Data Items
