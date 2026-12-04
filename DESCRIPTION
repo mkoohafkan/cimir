@@ -1,11 +1,19 @@
 Package: cimir
 Title: Interface to the CIMIS Web API
-Version: 0.4-1
-Authors@R:
+Version: 0.6-0
+Authors@R: c(
     person(given = "Michael",
            family = "Koohafkan",
            role = c("aut", "cre"),
-           email = "michael.koohafkan@gmail.com")
+           email = "michael.koohafkan@gmail.com"),
+    person(given = "Cal",
+           family = "Buelo",
+           role = "ctb",
+           email = "cbuelo10@gmail.com"),
+    person(given = " Andy",
+           family = "Lyons",
+           role = "ctb")
+  )
 Description: Connect to the California Irrigation Management 
     Information System (CIMIS) Web API. See the CIMIS main page 
     <https://cimis.water.ca.gov> and web API documentation
@@ -27,7 +35,8 @@ Encoding: UTF-8
 LazyData: true
 Suggests: 
     knitr (>= 1.21),
-    rmarkdown (>= 1.11)
+    rmarkdown (>= 1.11),
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 Config/testthat/edition: 3

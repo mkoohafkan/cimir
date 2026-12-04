@@ -43,4 +43,10 @@ Authors:
   \item Michael Koohafkan \email{michael.koohafkan@gmail.com}
 }
 
+Other contributors:
+\itemize{
+  \item Cal Buelo \email{cbuelo10@gmail.com} [contributor]
+  \item Andy Lyons [contributor]
+}
+
 }
