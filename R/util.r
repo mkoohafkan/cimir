@@ -132,8 +132,8 @@ station_to_df = function(record) {
 #' @return A data frame.
 #'
 #' @importFrom tidyr unnest
-#' @importFrom purrr map_dfr
-#' @importFrom dplyr mutate bind_rows as_tibble case_when
+#' @importFrom purrr map map_dfr
+#' @importFrom dplyr mutate across as_tibble case_when matches
 #'   across matches
 #' @importFrom rlang .data
 #' @keywords internal

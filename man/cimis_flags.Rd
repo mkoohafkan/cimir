@@ -26,5 +26,5 @@ cimis_flags("Severe", period = "Former")
 
 }
 \seealso{
-\href{https://cimis.water.ca.gov/Resources.aspx}{CIMIS Data Overview - Quality Control}
+\href{https://cimis.water.ca.gov/resources/data-overview}{CIMIS Data Overview - Quality Control}
 }

@@ -10,7 +10,7 @@ cimis_data(
   end.date,
   items,
   measure.unit = c("E", "M"),
-  prioritize.SCS = TRUE
+  prefer = c("SCS", "WSN")
 )
 }
 \arguments{
