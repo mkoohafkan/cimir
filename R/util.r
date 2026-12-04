@@ -267,10 +267,10 @@ cimis_format_location = function(d, format = c("DD", "HMS")) {
   if (format == "HMS") {
     fun = function(x)
       str_replace(str_split(x, " / ", simplify = TRUE)[, 1], "^-", "")
-    } else {
-      fun = function(x)
-        as.numeric(str_split(x, " / ", simplify = TRUE)[, 2])
-      }
+  } else {
+    fun = function(x)
+      as.numeric(str_split(x, " / ", simplify = TRUE)[, 2])
+    }
   rename(
     mutate_at(d, c("HmsLatitude", "HmsLongitude"), fun),
     Latitude = .data$HmsLatitude, Longitude = .data$HmsLongitude
