@@ -1,5 +1,23 @@
 cimis.tz = "Etc/GMT+8"
 
+empty.station = tibble(
+  StationNbr = character(0),
+  Name = character(0),
+  City = character(0),
+  RegionalOffice = character(0),
+  County = character(0),
+  ConnectDate = as.Date(character(0)),
+  DisconnectDate = as.Date(character(0)),
+  IsActive = logical(0),
+  IsEtoStation = logical(0),
+  Elevation = character(0),
+  GroundCover = character(0),
+  HmsLatitude = character(0),
+  HmsLongitude = character(0),
+  ZipCodes = character(0),
+  SitingDesc = character(0)
+)
+
 empty.record = tibble(
   Date = as.Date(character(0)),
   Hour = character(0),
@@ -87,6 +105,21 @@ record_to_df = function(record) {
     Data = list(bind_rows(map(record[data.names], as_tibble),
       .id = "Item"))
   ), cols = c(.data$Data))
+}
+
+station_to_df = function(record) {
+  if (identical(record, list())) {
+    return(empty.station)
+  }
+  mutate(as_tibble(record),
+    ConnectDate = as.Date(.data$ConnectDate, format = "%m/%d/%Y"),
+    DisconnectDate = as.Date(.data$DisconnectDate, format = "%m/%d/%Y"),
+    IsActive = as.logical(.data$IsActive),
+    IsEtoStation = as.logical(.data$IsEtoStation),
+    # follow format of station data download
+    ZipCodes = paste(unlist(.data$ZipCodes), collapse = ", ")
+  )
+
 }
 
 

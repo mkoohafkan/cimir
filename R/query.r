@@ -1,5 +1,12 @@
-base.url = "https://et.water.ca.gov/api"
-
+base.url = "https://et.water.ca.gov"
+wsn.part = "StationWeb"
+scs.part = "SpatialWeb"
+station.part = "GetDataByStationNumber"
+zipcode.spatial.part = "GetSpatialZipCodeInfoByZipCode"
+zipcode.station.part = "GetStatoinZipCodeInfoByZipCode"
+all.stations.part = "GetAllStations"
+all.spatial.zipcodes.part = "GetAllSpatialZipCodes"
+all.station.zipcodes.part = "GetAllStationsZipCodes"
 
 # Default CIMIS query items
 default.items = c("day-asce-eto", "day-precip", "day-sol-rad-avg",
@@ -108,7 +115,16 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #' @importFrom stringr str_c str_to_upper
 #' @export
 cimis_data = function(targets, start.date, end.date, items,
-  measure.unit = c("E", "M"), prioritize.SCS = TRUE) {
+  measure.unit = c("E", "M"), data.type = c("daily", "hourly"),
+  prefer = c("SCS", "WSN")) {
+  data.type = match.arg(data.type)
+  is.hourly = switch(data.type,
+    "daily" = "false",
+    "hourly" = "true",
+    stop("Unrecognized value of argument 'data.type'.")
+  )
+  prefer = match.arg(prefer)
+  
   if (any(is.na(suppressWarnings(as.numeric(targets))))) {
     target.sep = ";"
   } else {
@@ -116,23 +132,24 @@ cimis_data = function(targets, start.date, end.date, items,
   }
   if (missing(items))
     items = default.items
-  measure.unit = match.arg(str_to_upper(measure.unit), c("E", "M"),
-    FALSE)
-  prioritize.SCS = ifelse(prioritize.SCS, "Y", "N")
+  measure.unit = match.arg(str_to_upper(measure.unit),
+    c("E", "M"), FALSE)
   start.date = as.Date(start.date)
   end.date = as.Date(end.date)
   # query
-  result = basic_query(
-    glue("{base.url}/data?",
-      "appKey={authenv$appkey}", "&",
-      "targets={str_c(targets, collapse = target.sep)}", "&",
-      "startDate={start.date}", "&",
-      "endDate={end.date}", "&",
-      "dataItems={str_c(items, collapse = ',')}", "&",
-      "unitOfMeasure={measure.unit}", "&",
-      "prioritizeSCS={prioritize.SCS}"
+  url = build_url(base.url, wsn.part, station.part,
+    params = list(
+      stationNbrs = str_c(targets, collapse = target.sep),
+      startDate = format(start.date, format = "%Y-%m-%d"),
+      endDate = format(end.date, format = "%Y-%m-%d"),
+      dataItems = str_c(items, collapse = ","),
+      isHourly = is.hourly,
+      unitOfMeasure = measure.unit,
+      prefer = prefer
     )
   )
+
+  result = basic_query(url)
   bind_records(result)
 }
 
@@ -157,12 +174,15 @@ cimis_data = function(targets, start.date, end.date, items,
 #' @export
 cimis_station = function(station) {
   if (missing(station)) {
-    url = glue("{base.url}/station")
+    url = build_url(base.url, wsn.part, all.stations.part)
   } else {
-    url = glue("{base.url}/station/{station}")
+    url = map(station, function(s) {
+      url = build_url(base.url, wsn.part, station.part,
+        params = list(stationNbr = s))
+    })
   }
   result = map(url, basic_query)
-  map_dfr(result, function(s) map_dfr(s$Stations, as_tibble))
+  map_dfr(result, function(s) map_dfr(s$Stations, station_to_df))
 }
 
 
@@ -177,9 +197,12 @@ cimis_station = function(station) {
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = glue("{base.url}/spatialzipcode")
+    url = build_url(base.url, scs.part, all.spatial.zipcodes.part)
   } else {
-    url = glue("{base.url}/spatialzipcode/{zipcode}")
+    url = map(zipcode, function(z) {
+      build_url(base.url, scs.part, zipcode.spatial.part,
+        params = list(zipCode = z))
+    })
   }
   result = map(url, basic_query)
   map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
@@ -194,9 +217,12 @@ cimis_spatial_zipcode = function(zipcode) {
 #' @export
 cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = glue("{base.url}/stationzipcode")
+    url = build_url(base.url, wsn.part, all.station.zipcodes.part)
   } else {
-    url = glue("{base.url}/stationzipcode/{zipcode}")
+    url = map(zipcode, function(z) {
+      build_url(base.url, wsn.part, zipcode.station.part,
+        params = list(zipCode = z))
+    })
   }
   result = map(url, basic_query)
   map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
@@ -249,6 +275,30 @@ basic_query = function(url) {
 cimir_handle = function() {
   h = new_handle()
   handle_setopt(h, connecttimeout = getOption("cimir.timeout"))
-  handle_setheaders(h, Accept = "application/json")
+  handle_setheaders(h,
+    Accept = "application/json",
+    "Ocp-Apim-Subscription-Key" = authenv$appkey
+  )
   h
+}
+
+
+#' Build URL
+#'
+#' Build a URL from parts and parameters.
+#'
+#' @param ... URL parts.
+#' @param params A named list of parameters.
+#' @importFrom curl new_handle handle_setopt handle_setheaders
+#' @keywords internal
+build_url = function(..., params = NULL) {
+  url = file.path(..., fsep = "/")
+
+  if (!is.null(params)) {
+    param.string = paste(names(params), unname(params),
+      sep = "=", collapse = "&")
+    paste(url, param.string, sep = "?")
+  } else {
+    url
+  }
 }
