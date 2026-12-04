@@ -120,7 +120,6 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #'     end.date = Sys.Date() - 1)
 #' }
 #'
-#' @importFrom glue glue
 #' @importFrom stringr str_c str_to_upper str_subset
 #' @importFrom purrr map imap
 #' @export
@@ -181,8 +180,7 @@ cimis_data = function(targets, start.date, end.date, items,
 #'   cimis_spatial_zipcode()
 #' }
 #' @importFrom purrr map map_dfr
-#' @importFrom glue glue
-#' @importFrom dplyr as_tibble bind_rows
+#' @importFrom dplyr as_tibble
 #' @export
 cimis_station = function(station) {
   if (missing(station)) {
@@ -203,9 +201,8 @@ cimis_station = function(station) {
 #' @param zipcode The (spatial) zip code. If missing, metadata for all
 #'   stations is returned.
 #'
-#' @importFrom purrr map_dfr
-#' @importFrom glue glue
-#' @importFrom dplyr as_tibble bind_rows
+#' @importFrom purrr map map_dfr
+#' @importFrom dplyr as_tibble
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
@@ -223,9 +220,8 @@ cimis_spatial_zipcode = function(zipcode) {
 
 #' @rdname cimis_station
 #'
-#' @importFrom purrr map_dfr
-#' @importFrom glue glue
-#' @importFrom dplyr as_tibble bind_rows
+#' @importFrom purrr map map_dfr
+#' @importFrom dplyr as_tibble
 #' @export
 cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
