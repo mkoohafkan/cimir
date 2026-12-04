@@ -1,7 +1,8 @@
 base.url = "https://et.water.ca.gov"
 wsn.part = "StationWeb"
 scs.part = "SpatialWeb"
-station.part = "GetDataByStationNumber"
+station.part = "GetStationByStationNumber"
+data.station.part = "GetDataByStationNumber"
 zipcode.spatial.part = "GetSpatialZipCodeInfoByZipCode"
 zipcode.station.part = "GetStatoinZipCodeInfoByZipCode"
 all.stations.part = "GetAllStations"
@@ -186,7 +187,7 @@ cimis_station = function(station) {
     url = build_url(base.url, wsn.part, all.stations.part)
   } else {
     url = map(station, function(s) {
-      url = build_url(base.url, wsn.part, station.part,
+      build_url(base.url, wsn.part, station.part,
         params = list(stationNbr = s))
     })
   }
