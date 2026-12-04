@@ -137,13 +137,15 @@ cimis_data = function(targets, start.date, end.date, items,
     c("E", "M"), FALSE)
   start.date = as.Date(start.date)
   end.date = as.Date(end.date)
-  # daily query
-  daily.items = str_subset(items, "day")
-  hourly.items = str_subset(items, "hly")
-
-  url = map2(c(daily.items, hourly.items), c("false", "true"),
+  # hourly flag detection
+  all.items = list(
+    "false" = str_subset(items, "day"),
+    "true" = str_subset(items, "hly")
+  )
+  all.items = all.items[lengths(all.items) > 0L]
+  url = imap(all.items,
     function(these.items, is.hourly) {
-      build_url(base.url, wsn.part, station.part,
+      build_url(base.url, wsn.part, data.station.part,
         params = list(
           stationNbrs = str_c(targets, collapse = target.sep),
           startDate = format(start.date, format = "%Y-%m-%d"),
