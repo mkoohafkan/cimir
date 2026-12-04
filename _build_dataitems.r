@@ -1,4 +1,4 @@
-dataitems = as.data.frame(readxl::read_excel("dataitems.xlsx"))
-dataflags = as.data.frame(readxl::read_excel("dataflags.xlsx"))
+dataitems = as.data.frame(readr::read_csv("dataitems.csv"))
+dataflags = as.data.frame(readr::read_csv("dataflags.csv"))
 
 usethis::use_data(dataitems, dataflags, overwrite = TRUE, internal = TRUE)

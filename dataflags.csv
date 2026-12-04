@@ -1,0 +1,24 @@
+Flag    ,Class          ,Period     ,Description
+I       ,Severe         ,Current    ,Data value has no meaning/ignore.
+M       ,Severe         ,Current    ,Missing.
+S       ,Severe         ,Current    ,Sensor is not in service or data is out of sensor threshold.
+A       ,Informative    ,Current    ,Historical average.
+E       ,Informative    ,Current    ,Historical average of one of the sensors used to calculate a parameter.
+T       ,Informative    ,Current    ,Historical average of one of the sensors used to calculate a parameter.
+H       ,Informative    ,Current    ,"Daily data value flagged when corresponding hourly data is flagged M, Q, and S. This flag is not set when the corresponding hourly data is flagged N."
+J       ,Informative    ,Current    ,Monthly data value flagged when some daily data are missing.
+K       ,Informative    ,Current    ,Monthly data value flagged when daily data values are flagged.
+L       ,Informative    ,Current    ,Monthly data value flagged when some daily data are missing and some are flagged.
+N       ,Informative    ,Current    ,Data value is not collected by this station.
+P       ,Informative    ,Current    ,Quality test pending.
+Q       ,Informative    ,Current    ,All quality control could not be performed because a comparison sensor is severe. This flag is not set when the comparison sensor is flagged N.
+R       ,Informative    ,Current    ,Data is far out of historical limits.
+Y       ,Informative    ,Current    ,Data is moderately out of historical limits.
+I       ,Severe         ,Former     ,Data has no meaning/ignore.
+N/A     ,Severe         ,Former     ,Data is not available.
+S       ,Severe         ,Former     ,Sensor is not in service or data is out of sensor threshold.
+H       ,Informative    ,Former     ,Daily data value flagged when corresponding hourly data is severe. This flag is not set when the corresponding hourly data is N/C.
+N/C     ,Informative    ,Former     ,Data value is not collected by this station.
+Q       ,Informative    ,Former     ,All quality control could not be performed because a comparison sensor is severe. This flag is not set when the comparison sensor is N/C.
+R       ,Informative    ,Former     ,Data is far out of historical limits.
+Y       ,Informative    ,Former     ,Data is moderately out of historical limits.
