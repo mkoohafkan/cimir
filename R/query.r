@@ -112,45 +112,45 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #' }
 #'
 #' @importFrom glue glue
-#' @importFrom stringr str_c str_to_upper
+#' @importFrom stringr str_c str_to_upper str_subset
 #' @export
 cimis_data = function(targets, start.date, end.date, items,
-  measure.unit = c("E", "M"), data.type = c("daily", "hourly"),
-  prefer = c("SCS", "WSN")) {
-  data.type = match.arg(data.type)
-  is.hourly = switch(data.type,
-    "daily" = "false",
-    "hourly" = "true",
-    stop("Unrecognized value of argument 'data.type'.")
-  )
+  measure.unit = c("E", "M"), prefer = c("SCS", "WSN")) {
+
   prefer = match.arg(prefer)
-  
+
   if (any(is.na(suppressWarnings(as.numeric(targets))))) {
     target.sep = ";"
   } else {
     target.sep = ","
   }
   if (missing(items))
-    items = default.items
+    items = default.daily.items
   measure.unit = match.arg(str_to_upper(measure.unit),
     c("E", "M"), FALSE)
   start.date = as.Date(start.date)
   end.date = as.Date(end.date)
-  # query
-  url = build_url(base.url, wsn.part, station.part,
-    params = list(
-      stationNbrs = str_c(targets, collapse = target.sep),
-      startDate = format(start.date, format = "%Y-%m-%d"),
-      endDate = format(end.date, format = "%Y-%m-%d"),
-      dataItems = str_c(items, collapse = ","),
-      isHourly = is.hourly,
-      unitOfMeasure = measure.unit,
-      prefer = prefer
-    )
-  )
+  # daily query
+  daily.items = str_subset(items, "day")
+  hourly.items = str_subset(items, "hly")
 
-  result = basic_query(url)
-  bind_records(result)
+  url = map2(c(daily.items, hourly.items), c("false", "true"),
+    function(these.items, is.hourly) {
+      build_url(base.url, wsn.part, station.part,
+        params = list(
+          stationNbrs = str_c(targets, collapse = target.sep),
+          startDate = format(start.date, format = "%Y-%m-%d"),
+          endDate = format(end.date, format = "%Y-%m-%d"),
+          dataItems = str_c(these.items, collapse = ","),
+          isHourly = is.hourly,
+          unitOfMeasure = measure.unit,
+          prefer = prefer
+        )
+      )
+    }
+  )
+  result = map(url, basic_query)
+  map_dfr(result, bind_records)
 }
 
 
