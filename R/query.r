@@ -1,29 +1,30 @@
 base.url = "https://et.water.ca.gov"
 wsn.part = "StationWeb"
-scs.part = "SpatialWeb"
-geo.part = "GeoStationWeb"
 
-info.station.part = "GetStationByStationNumber"
+info.station.part = "StationWeb/GetStationByStationNumber"
 
-data.station.part = "GetDataByStationNumber"
-data.address.part = "GetDataByAddresses"
-data.zipcode.part = "GetDataBySpatialZipCodes"
+data.station.part = "StationWeb/GetDataByStationNumber"
+data.zipcode.station.part = "StationWeb/GetDataByStationZipCodes"
+data.zipcode.spatial.part = "SpatialWeb/GetDataBySpatialZipCodes"
+data.coordinates.spatial.part = "SpatialWeb/GetDataBySpatialCoordinates"
+data.address.part = "SpatialWeb/GetDataByAddresses"
 
-data.geo.part = "GetDataByGeoStationZipCodes"
+data.geo.part = "GeoStationWeb/GetDataByGeoStationZipCodes"
 
-info.zipcode.spatial.part = "GetSpatialZipCodeInfoByZipCode"
-info.zipcode.station.part = "GetStationZipCodeInfoByZipCode"
+info.zipcode.station.part = "StationWeb/GetStationZipCodeInfoByZipCode"
+info.zipcode.spatial.part = "SpatialWeb/GetSpatialZipCodeInfoByZipCode"
 
-all.stations.part = "GetAllStations"
-all.zipcodes.spatial.part = "GetAllSpatialZipCodes"
-all.zipcodes.station.part = "GetAllStationsZipCodes"
+all.stations.part = "StationWeb/GetAllStations"
+all.zipcodes.station.part = "StationWeb/GetAllStationsZipCodes"
+all.zipcodes.spatial.part = "SpatialWeb/GetAllSpatialZipCodes"
 
 
 #' Query CIMIS Data
 #'
 #' Query CIMIS data using the Web API.
 #'
-#' @param targets A vector of WSN station numbers
+#' @param endpoint The REST endpoint to use for the query.
+#' @param targets A vector of targets.
 #' @param items a vector of data elements to retrieve.
 #'   See `data_items()` for a complete list
 #'   of possible data element values.
@@ -36,6 +37,8 @@ all.zipcodes.station.part = "GetAllStationsZipCodes"
 #'   parameter will affect data values in the response. For
 #'   example, designating English units will result in temperature
 #'   values being returned in Fahrenheit rather than Celsius.
+#' @param prefer choose preferred data provider to satisfy the
+#'   request ("WSN" or "SCS").
 #' @return A `tibble` object.
 #'
 #' @examples
@@ -47,10 +50,10 @@ all.zipcodes.station.part = "GetAllStationsZipCodes"
 #' @importFrom stringr str_c str_to_upper str_subset
 #' @importFrom purrr map imap keep
 #' @export
-cimis_data = function(targets, start.date, end.date, items,
-  measure.unit = c("E", "M")) {
+cimis_data = function(endpoint, targets, start.date, end.date, items,
+  prefer = c("WSN", "SCS"), measure.unit = c("E", "M")) {
 
-  targets = str_c(targets, collapse = ",")
+  prefer = match.arg(prefer, c("WSN", "SCS"), FALSE)
 
   measure.unit = match.arg(str_to_upper(measure.unit),
     c("E", "M"), FALSE)
@@ -58,33 +61,69 @@ cimis_data = function(targets, start.date, end.date, items,
   start.date = format(as.Date(start.date), format = "%Y-%m-%d")
   end.date = format(as.Date(end.date), format = "%Y-%m-%d")
 
-  if (missing(items))
+  if (missing(items)) {
     items = default.daily.items
+  }
 
-  # hourly flag detection
+  # split hourly and daily items
   all.items = keep(list(
     "false" = str_c(str_subset(items, "day"), collapse = ","),
     "true" = str_c(str_subset(items, "hly"), collapse = ",")
   ), nzchar)
+
+
+  # format targets and parameters by endpoint
+  if (endpoint %in% c(data.station.part, data.zipcode.station.part)) {
+    numbered.targets = str_c(targets, collapse = ",")
+
+    param.list = list(
+      stationNbrs = numbered.targets,
+      startDate = start.date,
+      endDate = end.date,
+      unitOfMeasure = measure.unit
+    )
+
+  } else if (identical(endpoint, data.address.part)) {
+
+    address.targets = str_c(
+      sprintf("addr-name=%s,addr=%s", names(targets), unname(targets)),
+      collapse = ";"
+    )
+
+    param.list = list(
+      addresses = address.targets,
+      startDate = start.date,
+      endDate = end.date,
+      unitOfMeasure = measure.unit
+    )
+
+  } else if (identical(endpoint, data.coordinates.spatial.part)) {
+    coordinate.targets = str_c(
+      sprintf("lat=%f,lng=%f", targets[, 1], targets[, 2]),
+      collapse = ";"
+    )
+
+    param.list = list(
+      coordinates = coordinate.targets,
+      startDate = start.date,
+      endDate = end.date,
+      unitOfMeasure = measure.unit
+    )
+
+  } else {
+    stop("Endpoint ", shQuote(endpoint), " not recognized.")
+  }
+
   url = imap(all.items,
     function(these.items, is.hourly) {
-      build_url(base.url, wsn.part, data.station.part,
-        params = list(
-          stationNbrs = targets,
-          startDate = start.date,
-          endDate = end.date,
-          dataItems = these.items,
-          isHourly = is.hourly,
-          unitOfMeasure = measure.unit
-        )
-      )
+      extra.params = list(dataItems = these.items, isHourly = is.hourly)
+      build_url(base.url, endpoint,
+        params = c(param.list, extra.params))
     }
   )
   result = map(url, basic_query)
   map_dfr(result, bind_records)
 }
-
-
 
 
 #' Basic Query
@@ -123,6 +162,7 @@ basic_query = function(url) {
     simplifyDataFrame = FALSE)
   # can also replace [] with [[]] or [null]
 }
+
 
 #' cimir curl handle
 #'

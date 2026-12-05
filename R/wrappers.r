@@ -17,10 +17,10 @@
 #' @export
 cimis_station = function(station) {
   if (missing(station)) {
-    url = build_url(base.url, wsn.part, all.stations.part)
+    url = build_url(base.url, all.stations.part)
   } else {
     url = map(station, function(s) {
-      build_url(base.url, wsn.part, info.station.part,
+      build_url(base.url, info.station.part,
         params = list(stationNbr = s))
     })
   }
@@ -39,10 +39,10 @@ cimis_station = function(station) {
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = build_url(base.url, scs.part, all.zipcodes.spatial.part)
+    url = build_url(base.url, all.zipcodes.spatial.part)
   } else {
     url = map(zipcode, function(z) {
-      build_url(base.url, scs.part, info.zipcode.spatial.part,
+      build_url(base.url, info.zipcode.spatial.part,
         params = list(zipCode = z))
     })
   }
@@ -58,13 +58,43 @@ cimis_spatial_zipcode = function(zipcode) {
 #' @export
 cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = build_url(base.url, wsn.part, all.zipcodes.station.part)
+    url = build_url(base.url, all.zipcodes.station.part)
   } else {
     url = map(zipcode, function(z) {
-      build_url(base.url, wsn.part, info.zipcode.station.part,
+      build_url(base.url, info.zipcode.station.part,
         params = list(zipCode = z))
     })
   }
   result = map(url, basic_query)
   map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
 }
+
+
+#' Get CIMIS Data by Station
+#'
+#' 
+cimis_data_by_station = function(station.number, start.date, end.date,
+  items, measure.unit = c("E", "M")) {
+
+  cimis_data(data.station.part, station.number,
+    start.date, end.date, items, measure.unit = measure.unit)
+
+}
+
+
+cimis_data_by_zipcode = function(zipcode, start.date, end.date, items,
+  measure.unit, type = c("station", "spatial")) {
+
+  type = match.arg(type, c("station", "spatial"))
+
+  endpoint = switch(type,
+    "station" = data.zipcode.station.part,
+    "spatial" = data.zipcode.spatial.part
+  )
+
+  cimis_data(endpoint, station.number,
+    start.date, end.date, items, measure.unit = measure.unit)
+
+
+
+  }
