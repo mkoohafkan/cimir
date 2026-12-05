@@ -76,6 +76,10 @@ cimis_zipcode = function(zipcode) {
 cimis_data_by_station = function(station.number, start.date, end.date,
   items, measure.unit = c("E", "M")) {
 
+  if (missing(items)) {
+    items = default.daily.items
+  }
+
   cimis_data(data.station.part, station.number,
     start.date, end.date, items, measure.unit = measure.unit)
 

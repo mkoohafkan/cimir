@@ -61,10 +61,6 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
   start.date = format(as.Date(start.date), format = "%Y-%m-%d")
   end.date = format(as.Date(end.date), format = "%Y-%m-%d")
 
-  if (missing(items)) {
-    items = default.daily.items
-  }
-
   # split hourly and daily items
   all.items = keep(list(
     "false" = str_c(str_subset(items, "day"), collapse = ","),
