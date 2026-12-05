@@ -93,7 +93,7 @@ test_that("record_to_df expands item values into tidy rows", {
 
 
 test_that("cimis_to_datetime combines Date and Hour in CIMIS time", {
-  data = tibble::tibble(
+  data = tibble(
     Date = as.Date(c("2018-09-25", "2018-09-25", "2018-09-26")),
     Hour = c("1300", NA_character_, "0000"),
     Item = c("hly-air-tmp", "day-air-tmp-avg", "hly-air-tmp"),
@@ -114,7 +114,7 @@ test_that("cimis_to_datetime combines Date and Hour in CIMIS time", {
 })
 
 test_that("cimis_to_datetime supplies midnight when Hour is absent", {
-  data = tibble::tibble(
+  data = tibble(
     Date = as.Date(c("2018-09-25", "2018-09-26")),
     Item = c("day-air-tmp-avg", "day-air-tmp-avg"),
     Value = c(24, 25)
@@ -131,7 +131,7 @@ test_that("cimis_to_datetime supplies midnight when Hour is absent", {
 })
 
 test_that("cimis_to_datetime replaces an NA Hour with midnight", {
-  data = tibble::tibble(
+  data = tibble(
     Date = as.Date("2018-09-25"),
     Hour = NA_character_,
     Item = "day-air-tmp-avg"
@@ -249,7 +249,7 @@ test_that("compass conversions round-trip at the sector midpoints", {
 
 
 test_that("cimis_format_location converts HMS coordinates to decimal degrees", {
-  data = tibble::tibble(
+  data = tibble(
     HmsLatitude = "38:30:00 N / 38.5",
     HmsLongitude = "121:30:00 W / -121.5",
     StationNbr = "170"
@@ -267,7 +267,7 @@ test_that("cimis_format_location converts HMS coordinates to decimal degrees", {
 
 
 test_that("cimis_format_location returns HMS coordinates when requested", {
-  data = tibble::tibble(
+  data = tibble(
     HmsLatitude = "38:30:00 N / 38.5",
     HmsLongitude = "-121:30:00 W / -121.5"
   )
@@ -281,7 +281,7 @@ test_that("cimis_format_location returns HMS coordinates when requested", {
 
 
 test_that("cimis_format_location accepts format case-insensitively", {
-  data = tibble::tibble(
+  data = tibble(
     HmsLatitude = "38:30:00 N / 38.5",
     HmsLongitude = "121:30:00 W / -121.5"
   )
@@ -295,7 +295,7 @@ test_that("cimis_format_location accepts format case-insensitively", {
 
 
 test_that("cimis_format_location rejects unsupported formats", {
-  data = tibble::tibble(
+  data = tibble(
     HmsLatitude = "38:30:00 N / 38.5",
     HmsLongitude = "121:30:00 W / -121.5"
   )

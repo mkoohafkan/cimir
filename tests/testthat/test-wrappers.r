@@ -1,5 +1,5 @@
 test_that("cimis_data_by_station returns tidy columns with expected types", {
-  skip_if_offline(base.url)
+  skip_if_offline(basename(base.url))
 
   result = cimis_data_by_station(
     station.number = 170,
@@ -17,7 +17,7 @@ test_that("cimis_data_by_station returns tidy columns with expected types", {
 
 
 test_that("mixed daily and hourly data has an Hour column", {
-  skip_if_offline(base.url)
+  skip_if_offline(basename(base.url))
 
   result = cimis_data_by_station(
     station.number = 170,
