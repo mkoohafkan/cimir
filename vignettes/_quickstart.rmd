@@ -69,7 +69,7 @@ Once the stations or regions of interest are identified,
 you can retrieve data using `cimis_data_by_station()`:
 
 ```{r}
-cimis_data_by_station(targets = 170, start.date = "2018-09-25", end.date = "2018-10-01")
+cimis_data_by_station(station.number = 170, start.date = "2018-09-25", end.date = "2018-10-01")
 ```
 
 The data are returned in tidy format, i.e. the `"Value"` column 
@@ -92,7 +92,7 @@ Note that when mixed daily and hourly data is present in the dataframe,
 the daily values are assumed to correspond to midnight (00:00).
 
 ```{r}
-cimis_to_datetime(cimis_data_by_station(targets = 170, start.date = "2018-09-25",
+cimis_to_datetime(cimis_data_by_station(station.number = 170, start.date = "2018-09-25",
   end.date = "2018-09-27", items = c("hly-soil-tmp", "day-air-tmp-avg")))
 ```
 
