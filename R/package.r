@@ -24,6 +24,13 @@
 "_PACKAGE"
 
 
+#' A tibble of data items and their names, classes, and providers.
+#' @name dataitems
+#' @docType data
+#' @noRd
+#' @keywords internal
+NULL
+
 
 .onLoad = function(libname, pkgname) {
   # set up environment for authentication storage

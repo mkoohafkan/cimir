@@ -10,16 +10,6 @@ all.spatial.zipcodes.part = "GetAllSpatialZipCodes"
 all.station.zipcodes.part = "GetAllStationsZipCodes"
 
 
-
-#' A tibble of data items and their names, classes, and providers.
-#' @name dataitems
-#' @docType data
-#' @noRd
-#' @keywords internal
-NULL
-
-
-
 #' Query CIMIS Data
 #'
 #' Query CIMIS data using the Web API.
