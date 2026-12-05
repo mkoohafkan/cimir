@@ -70,9 +70,14 @@ cimis_zipcode = function(zipcode) {
 }
 
 
-#' Get CIMIS Data by Station
+#' Get CIMIS Data
 #'
-#' 
+#' Download CIMIS data by station, zipcode, address, or coordinates.
+#' @param station.number A vector of station numbers.
+#' @inheritParams cimis_data
+#' @return A `tibble` object.
+#'
+#' @export
 cimis_data_by_station = function(station.number, start.date, end.date,
   items, measure.unit = c("E", "M")) {
 

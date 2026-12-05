@@ -49,7 +49,7 @@ all.zipcodes.spatial.part = "SpatialWeb/GetAllSpatialZipCodes"
 #'
 #' @importFrom stringr str_c str_to_upper str_subset
 #' @importFrom purrr map imap keep
-#' @export
+#' @keywords internal
 cimis_data = function(endpoint, targets, start.date, end.date, items,
   prefer = c("WSN", "SCS"), measure.unit = c("E", "M")) {
 
