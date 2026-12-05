@@ -7,20 +7,7 @@
 cimis_split_query(targets, start.date, end.date, items, max.records = 1750L)
 }
 \arguments{
-\item{targets}{geographies or weather stations of interest. This
-parameter may specify one or many stations, zip codes,
-coordinates, or street addresses; however, you are not allowed to
-mix values from different categories. This means the targets
-parameter must contain only stations, only zip codes, only
-coordinates, or only street addresses. You will receive an error
-if you attempt to mix different category types. The formats are
-accepted:
-\itemize{
-\item A comma delimited list of WSN station numbers
-\item A comma delimited list of California zip codes
-\item A semicolon delimited list of decimal - degree coordinates
-\item A semicolon delimited list of street addresses
-}}
+\item{targets}{A vector of WSN station numbers}
 
 \item{start.date}{Specifies the start date. The data format is
 \code{"yyyy-mm-dd"}.}
@@ -28,13 +15,9 @@ accepted:
 \item{end.date}{Specifies the end date. The data format is
 \code{"yyyy-mm-dd"}.}
 
-\item{items}{specifies one or more comma-delimited data elements to
-include in your response. See \code{data_items()} for a complete list
-of possible data element values. Default: day-asce-eto,
-day-precip, day-sol-rad-avg, day-vap-pres-avg, day-air-tmp-max,
-day-air-tmp-min, day-air-tmp-avg, day-rel-hum-max,
-day-rel-hum-min, day-rel-hum-avg, day-dew-pnt, day-wind-spd-avg,
-day-wind-run, day-soil-tmp-avg.}
+\item{items}{a vector of data elements to retrieve.
+See \code{data_items()} for a complete list
+of possible data element values.}
 
 \item{max.records}{The maximum number of records returned by a
 query. The default value is the the maximum data limit allowed by

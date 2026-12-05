@@ -81,25 +81,10 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #'
 #' Query CIMIS data using the Web API.
 #'
-#' @param targets geographies or weather stations of interest. This
-#'   parameter may specify one or many stations, zip codes,
-#'   coordinates, or street addresses; however, you are not allowed to
-#'   mix values from different categories. This means the targets
-#'   parameter must contain only stations, only zip codes, only
-#'   coordinates, or only street addresses. You will receive an error
-#'   if you attempt to mix different category types. The formats are
-#'   accepted:
-#'   - A comma delimited list of WSN station numbers
-#'   - A comma delimited list of California zip codes
-#'   - A semicolon delimited list of decimal - degree coordinates
-#'   - A semicolon delimited list of street addresses
-#' @param items specifies one or more comma-delimited data elements to
-#'   include in your response. See `data_items()` for a complete list
-#'   of possible data element values. Default: day-asce-eto,
-#'   day-precip, day-sol-rad-avg, day-vap-pres-avg, day-air-tmp-max,
-#'   day-air-tmp-min, day-air-tmp-avg, day-rel-hum-max,
-#'   day-rel-hum-min, day-rel-hum-avg, day-dew-pnt, day-wind-spd-avg,
-#'   day-wind-run, day-soil-tmp-avg.
+#' @param targets A vector of WSN station numbers
+#' @param items a vector of data elements to retrieve.
+#'   See `data_items()` for a complete list
+#'   of possible data element values.
 #' @param start.date Specifies the start date. The data format is
 #'   `"yyyy-mm-dd"`.
 #' @param end.date Specifies the end date. The data format is
@@ -109,9 +94,6 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #'   parameter will affect data values in the response. For
 #'   example, designating English units will result in temperature
 #'   values being returned in Fahrenheit rather than Celsius.
-#' @param prioritize.SCS This parameter is relevant only when the
-#'   targets parameter contains zip code(s). If `TRUE`, the Spatial
-#'   CIMIS System (SCS) will be used as the preferred data provider.
 #' @return A `tibble` object.
 #'
 #' @examples
@@ -121,41 +103,37 @@ cimis_flags = function(type = c("Severe", "Informative"),
 #' }
 #'
 #' @importFrom stringr str_c str_to_upper str_subset
-#' @importFrom purrr map imap
+#' @importFrom purrr map imap keep
 #' @export
 cimis_data = function(targets, start.date, end.date, items,
-  measure.unit = c("E", "M"), prefer = c("SCS", "WSN")) {
+  measure.unit = c("E", "M")) {
 
-  prefer = match.arg(prefer)
+  targets = str_c(targets, collapse = ",")
 
-  if (any(is.na(suppressWarnings(as.numeric(targets))))) {
-    target.sep = ";"
-  } else {
-    target.sep = ","
-  }
-  if (missing(items))
-    items = default.daily.items
   measure.unit = match.arg(str_to_upper(measure.unit),
     c("E", "M"), FALSE)
-  start.date = as.Date(start.date)
-  end.date = as.Date(end.date)
+
+  start.date = format(as.Date(start.date), format = "%Y-%m-%d")
+  end.date = format(as.Date(end.date), format = "%Y-%m-%d")
+
+  if (missing(items))
+    items = default.daily.items
+
   # hourly flag detection
-  all.items = list(
-    "false" = str_subset(items, "day"),
-    "true" = str_subset(items, "hly")
-  )
-  all.items = all.items[lengths(all.items) > 0L]
+  all.items = keep(list(
+    "false" = str_c(str_subset(items, "day"), collapse = ","),
+    "true" = str_c(str_subset(items, "hly"), collapse = ",")
+  ), nzchar)
   url = imap(all.items,
     function(these.items, is.hourly) {
       build_url(base.url, wsn.part, data.station.part,
         params = list(
-          stationNbrs = str_c(targets, collapse = target.sep),
-          startDate = format(start.date, format = "%Y-%m-%d"),
-          endDate = format(end.date, format = "%Y-%m-%d"),
-          dataItems = str_c(these.items, collapse = ","),
+          stationNbrs = targets,
+          startDate = start.date,
+          endDate = end.date,
+          dataItems = these.items,
           isHourly = is.hourly,
-          unitOfMeasure = measure.unit,
-          prefer = prefer
+          unitOfMeasure = measure.unit
         )
       )
     }

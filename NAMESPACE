@@ -46,9 +46,9 @@ importFrom(dplyr,
 importFrom(jsonlite,fromJSON)
 importFrom(purrr,
   imap,
+  keep,
   map,
-  map_dfr,
-  modify_if
+  map_dfr
 )
 importFrom(rlang,.data)
 importFrom(stringr,
