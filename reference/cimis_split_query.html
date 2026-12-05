@@ -76,18 +76,7 @@ time interval.</p>
 
 
 <dl><dt id="arg-targets">targets<a class="anchor" aria-label="anchor" href="#arg-targets"></a></dt>
-<dd><p>geographies or weather stations of interest. This
-parameter may specify one or many stations, zip codes,
-coordinates, or street addresses; however, you are not allowed to
-mix values from different categories. This means the targets
-parameter must contain only stations, only zip codes, only
-coordinates, or only street addresses. You will receive an error
-if you attempt to mix different category types. The formats are
-accepted:</p><ul><li><p>A comma delimited list of WSN station numbers</p></li>
-<li><p>A comma delimited list of California zip codes</p></li>
-<li><p>A semicolon delimited list of decimal - degree coordinates</p></li>
-<li><p>A semicolon delimited list of street addresses</p></li>
-</ul></dd>
+<dd><p>A vector of WSN station numbers</p></dd>
 
 
 <dt id="arg-start-date">start.date<a class="anchor" aria-label="anchor" href="#arg-start-date"></a></dt>
@@ -101,13 +90,9 @@ accepted:</p><ul><li><p>A comma delimited list of WSN station numbers</p></li>
 
 
 <dt id="arg-items">items<a class="anchor" aria-label="anchor" href="#arg-items"></a></dt>
-<dd><p>specifies one or more comma-delimited data elements to
-include in your response. See <code><a href="cimir-defunct.html">data_items()</a></code> for a complete list
-of possible data element values. Default: day-asce-eto,
-day-precip, day-sol-rad-avg, day-vap-pres-avg, day-air-tmp-max,
-day-air-tmp-min, day-air-tmp-avg, day-rel-hum-max,
-day-rel-hum-min, day-rel-hum-avg, day-dew-pnt, day-wind-spd-avg,
-day-wind-run, day-soil-tmp-avg.</p></dd>
+<dd><p>a vector of data elements to retrieve.
+See <code><a href="cimir-defunct.html">data_items()</a></code> for a complete list
+of possible data element values.</p></dd>
 
 
 <dt id="arg-max-records">max.records<a class="anchor" aria-label="anchor" href="#arg-max-records"></a></dt>
