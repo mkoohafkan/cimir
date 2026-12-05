@@ -2,6 +2,7 @@
 % Please edit documentation in R/wrappers.r
 \name{cimis_data_by_station}
 \alias{cimis_data_by_station}
+\alias{cimis_data_by_zipcode}
 \title{Get CIMIS Data}
 \usage{
 cimis_data_by_station(
@@ -10,6 +11,15 @@ cimis_data_by_station(
   end.date,
   items,
   measure.unit = c("E", "M")
+)
+
+cimis_data_by_zipcode(
+  zipcode,
+  start.date,
+  end.date,
+  items,
+  measure.unit,
+  type = c("station", "spatial")
 )
 }
 \arguments{
@@ -30,6 +40,11 @@ English units or \code{"M"} for metric units. The value of this
 parameter will affect data values in the response. For
 example, designating English units will result in temperature
 values being returned in Fahrenheit rather than Celsius.}
+
+\item{zipcode}{A vector of zipcodes.}
+
+\item{type}{The data type to retrieve: station records ("station")
+or spatial estimates ("spatial").}
 }
 \value{
 A \code{tibble} object.

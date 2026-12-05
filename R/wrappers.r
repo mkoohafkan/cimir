@@ -98,19 +98,31 @@ cimis_data_by_station = function(station.number, start.date, end.date,
 }
 
 
+#' @rdname cimis_data_by_station
+#'
+#' @param zipcode A vector of zipcodes.
+#' @param type The data type to retrieve: station records ("station")
+#'   or spatial estimates ("spatial").
+#'
+#' @export
 cimis_data_by_zipcode = function(zipcode, start.date, end.date, items,
   measure.unit, type = c("station", "spatial")) {
 
   type = match.arg(type, c("station", "spatial"))
+
+  if (missing(items)) {
+    items = switch(type,
+      station = default.daily.items,
+      spatial = default.spatial.items
+    )
+  }
 
   endpoint = switch(type,
     "station" = data.zipcode.station.part,
     "spatial" = data.zipcode.spatial.part
   )
 
-  cimis_data(endpoint, station.number,
+  cimis_data(endpoint, zipcode,
     start.date, end.date, items, measure.unit = measure.unit)
 
-
-
-  }
+}

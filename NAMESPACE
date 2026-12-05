@@ -2,6 +2,7 @@
 
 export(cimis_compass_to_degrees)
 export(cimis_data_by_station)
+export(cimis_data_by_zipcode)
 export(cimis_degrees_to_compass)
 export(cimis_flags)
 export(cimis_format_location)
