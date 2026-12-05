@@ -111,6 +111,9 @@ station_to_df = function(record) {
   if (identical(record, list())) {
     return(empty.station)
   }
+  # need to wrap ZipCodes element in a list
+  record[["ZipCodes"]] = list(record[["ZipCodes"]])
+
   mutate(as_tibble(record),
     ConnectDate = as.Date(.data$ConnectDate, format = "%m/%d/%Y"),
     DisconnectDate = as.Date(.data$DisconnectDate, format = "%m/%d/%Y"),
