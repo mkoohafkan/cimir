@@ -7,7 +7,7 @@
 cimis_split_query(targets, start.date, end.date, items, max.records = 1750L)
 }
 \arguments{
-\item{targets}{A vector of WSN station numbers}
+\item{targets}{A vector of targets.}
 
 \item{start.date}{Specifies the start date. The data format is
 \code{"yyyy-mm-dd"}.}

@@ -4,10 +4,20 @@
 \alias{cimis_data}
 \title{Query CIMIS Data}
 \usage{
-cimis_data(targets, start.date, end.date, items, measure.unit = c("E", "M"))
+cimis_data(
+  endpoint,
+  targets,
+  start.date,
+  end.date,
+  items,
+  prefer = c("WSN", "SCS"),
+  measure.unit = c("E", "M")
+)
 }
 \arguments{
-\item{targets}{A vector of WSN station numbers}
+\item{endpoint}{The REST endpoint to use for the query.}
+
+\item{targets}{A vector of targets.}
 
 \item{start.date}{Specifies the start date. The data format is
 \code{"yyyy-mm-dd"}.}
@@ -18,6 +28,9 @@ cimis_data(targets, start.date, end.date, items, measure.unit = c("E", "M"))
 \item{items}{a vector of data elements to retrieve.
 See \code{data_items()} for a complete list
 of possible data element values.}
+
+\item{prefer}{choose preferred data provider to satisfy the
+request ("WSN" or "SCS").}
 
 \item{measure.unit}{The unit of measure may be either \code{"E"} for
 English units or \code{"M"} for metric units. The value of this
