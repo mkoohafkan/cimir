@@ -93,20 +93,20 @@ To get a list of station IDs, use  `cimis_station()`:
 
 ``` r
 cimis_station()
-#> # A tibble: 1,528 × 15
+#> # A tibble: 276 × 15
 #>    StationNbr Name        City  RegionalOffice County ConnectDate DisconnectDate
 #>    <chr>      <chr>       <chr> <chr>          <chr>  <date>      <date>        
 #>  1 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  2 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  3 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  4 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  5 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  6 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  7 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  8 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#>  9 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#> 10 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
-#> # ℹ 1,518 more rows
+#>  2 2          FivePoints  Five… South Central… Fresno 1982-06-07  2050-12-31    
+#>  3 3          Beach /San… Wats… South Central… Santa… 1982-05-30  1986-08-25    
+#>  4 4          Webb /Sant… Wats… South Central… Santa… 1982-05-30  1988-04-29    
+#>  5 5          Shafter     Shaf… South Central… Kern   1982-06-01  2050-12-31    
+#>  6 6          Davis       Davis North Central… Yolo   1982-07-17  2050-12-31    
+#>  7 7          Firebaugh/… Fire… South Central… Fresno 1982-09-22  2050-12-31    
+#>  8 8          Gerber      Gerb… Northern Regi… Tehama 1982-09-22  2014-08-14    
+#>  9 9          Lamont      LaMo… South Central… Kern   1982-09-29  1989-04-10    
+#> 10 10         Bakersfiel… Mett… South Central… Kern   1982-10-01  1986-04-16    
+#> # ℹ 266 more rows
 #> # ℹ 8 more variables: IsActive <lgl>, IsEtoStation <lgl>, Elevation <chr>,
 #> #   GroundCover <chr>, HmsLatitude <chr>, HmsLongitude <chr>, ZipCodes <chr>,
 #> #   SitingDesc <chr>

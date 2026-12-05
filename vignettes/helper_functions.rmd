@@ -51,23 +51,6 @@ WEST:<br />
 550ft: Pasture<br />
 COMMENTS:<br />
 Future improvements to this site, including irrigation to the surrounding pasture (300' in each direction from station equipment) will provide conditions favorable for an ETo station. This is an impressive field site with good wind exposure and will be a valuable resource for the surrounding community.&nbsp; <br /> |
-|246        |Markleeville |Markleeville |North Central Region Office |Alpine |2014-06-13  |2050-12-31     |TRUE     |TRUE         |5517      |Grass       |38º46'24N / 38.773409 |-119º47'31W / -119.79193 |96133, 96120 |DATE: 03-18-2016<br />
-STATION #:&nbsp; 246 <br />
-STATION NAME:&nbsp; Markleeville<br />
-ETO ZONE:&nbsp; 11<br />
-PREVAILING WINDS:&nbsp; South <br />
-LOCAL CHARACTER:&nbsp; The Markleeville Non-ETo CIMIS station is located on South Tahoe Public Utility District land in eastern California about 5 miles north of the City of Markleeville, the Alpine County Seat.&nbsp; This site is east of the Sierra Nevada mountains as Highway 88 (Carson Pass) leaves the mountain hieghts. <br />
-DESCRIPTION OF STATION SITE: This Non-ETo CIMIS Station is located in a large unirrigated pasture south of Diamond Valley Road.&nbsp; The pasture is below Stevens Lake and within the Carson River watershed.&nbsp; <br />
-NORTH: <br />
-250ft: Pasture<br />
-EAST: <br />
-650ft: Pasture<br />
-SOUTH: <br />
-2400ft: Pasture<br />
-WEST:<br />
-550ft: Pasture<br />
-COMMENTS:<br />
-Future improvements to this site, including irrigation to the surrounding pasture (300' in each direction from station equipment) will provide conditions favorable for an ETo station. This is an impressive field site with good wind exposure and will be a valuable resource for the surrounding community.&nbsp; <br /> |
 
 
 
@@ -86,23 +69,6 @@ head(station.meta)
 
 |StationNbr |Name         |City         |RegionalOffice              |County |ConnectDate |DisconnectDate |IsActive |IsEtoStation |Elevation |GroundCover | Latitude| Longitude|ZipCodes     |SitingDesc                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |:----------|:------------|:------------|:---------------------------|:------|:-----------|:--------------|:--------|:------------|:---------|:-----------|--------:|---------:|:------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|246        |Markleeville |Markleeville |North Central Region Office |Alpine |2014-06-13  |2050-12-31     |TRUE     |TRUE         |5517      |Grass       | 38.77341| -119.7919|96133, 96120 |DATE: 03-18-2016<br />
-STATION #:&nbsp; 246 <br />
-STATION NAME:&nbsp; Markleeville<br />
-ETO ZONE:&nbsp; 11<br />
-PREVAILING WINDS:&nbsp; South <br />
-LOCAL CHARACTER:&nbsp; The Markleeville Non-ETo CIMIS station is located on South Tahoe Public Utility District land in eastern California about 5 miles north of the City of Markleeville, the Alpine County Seat.&nbsp; This site is east of the Sierra Nevada mountains as Highway 88 (Carson Pass) leaves the mountain hieghts. <br />
-DESCRIPTION OF STATION SITE: This Non-ETo CIMIS Station is located in a large unirrigated pasture south of Diamond Valley Road.&nbsp; The pasture is below Stevens Lake and within the Carson River watershed.&nbsp; <br />
-NORTH: <br />
-250ft: Pasture<br />
-EAST: <br />
-650ft: Pasture<br />
-SOUTH: <br />
-2400ft: Pasture<br />
-WEST:<br />
-550ft: Pasture<br />
-COMMENTS:<br />
-Future improvements to this site, including irrigation to the surrounding pasture (300' in each direction from station equipment) will provide conditions favorable for an ETo station. This is an impressive field site with good wind exposure and will be a valuable resource for the surrounding community.&nbsp; <br /> |
 |246        |Markleeville |Markleeville |North Central Region Office |Alpine |2014-06-13  |2050-12-31     |TRUE     |TRUE         |5517      |Grass       | 38.77341| -119.7919|96133, 96120 |DATE: 03-18-2016<br />
 STATION #:&nbsp; 246 <br />
 STATION NAME:&nbsp; Markleeville<br />
