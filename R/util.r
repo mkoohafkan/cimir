@@ -28,7 +28,8 @@ empty.record = tibble(
   Scope = character(0),
   Item = character(0),
   Value = character(0),
-  Qc = character(0)
+  Qc = character(0),
+  Unit = character(0)
 )
 
 #' Quick Fix to as_tibble
@@ -69,12 +70,17 @@ as_tibble_fix = function(d) {
 cimis_to_datetime = function(d) {
   if (!("Hour" %in% names(d)))
     d = mutate(d, Hour = "0000")
-  rename(select(mutate(d,
-    Hour = if_else(is.na(.data$Hour), "0000", .data$Hour),
-    Date = as.POSIXct(str_c(.data$Date, " ", .data$Hour),
-      format = "%Y-%m-%d %H%M", tz = cimis.tz)),
-    -.data$Hour
-  ), Datetime = .data$Date)
+
+  rename(
+    select(
+      mutate(d,
+        Hour = if_else(is.na(.data$Hour), "0000", .data$Hour),
+        Date = as.POSIXct(str_c(.data$Date, " ", .data$Hour),
+          format = "%Y-%m-%d %H%M", tz = cimis.tz)),
+      -"Hour"
+    ),
+    Datetime = "Date"
+  )
 }
 
 
@@ -104,7 +110,7 @@ record_to_df = function(record) {
     Julian = as.integer(.data$Julian),
     Data = list(bind_rows(map(record[data.names], as_tibble),
       .id = "Item"))
-  ), cols = c(.data$Data))
+  ), cols = c("Data"))
 }
 
 station_to_df = function(record) {
@@ -141,10 +147,14 @@ station_to_df = function(record) {
 #' @importFrom rlang .data
 #' @keywords internal
 bind_records = function(result) {
-  mutate(unnest(mutate(
-    map_dfr(result[[c("Data", "Providers")]], as_tibble),
-    Records = map(.data$Records, record_to_df)),
-    cols = c(.data$Records)), across(matches("Value"), as.numeric))
+  mutate(
+    unnest(
+      mutate(map_dfr(result[[c("Data", "Providers")]], as_tibble),
+            Records = map(.data$Records, record_to_df)),
+      cols = "Records"
+    ),
+    across(matches("Value"), as.numeric)
+  )
 }
 
 #' Split CIMIS Query
@@ -168,6 +178,7 @@ bind_records = function(result) {
 #'   c("day-air-tmp-avg", "hly-air-tmp", "hly-rel-hum"))
 #'
 #' @importFrom dplyr tibble n mutate bind_rows
+#' @importFrom rlang .data
 #' @export
 cimis_split_query = function(targets, start.date, end.date, items,
   max.records = 1750L) {
@@ -197,14 +208,14 @@ cimis_split_query = function(targets, start.date, end.date, items,
 date_seq = function(start.date, end.date, max.length, multiplier) {
   start.date = as.Date(start.date)
   end.date = as.Date(end.date)
-  num.records = as.numeric(end.date - start.date) * multiplier
+  num.records = as.integer(end.date - start.date) * multiplier
   if (num.records < max.length) {
     tibble(start.date = start.date, end.date = end.date)
   } else {
     num.queries = as.integer(ceiling(num.records / max.length))
-    seq.start = seq(start.date, end.date, length.out = num.queries + 1)
-    starts = head(seq.start, -1)
-    ends = c(head(tail(seq.start, -1), -1) - 1, tail(seq.start, 1))
+    seq.start = seq(start.date, end.date, length.out = num.queries + 1L)
+    starts = head(seq.start, -1L)
+    ends = c(head(tail(seq.start, -1L), -1L) - 1L, tail(seq.start, 1L))
     tibble(start.date = starts, end.date = ends)
   }
 }
@@ -296,7 +307,7 @@ cimis_degrees_to_compass = function(x) {
 #' }
 #'
 #' @importFrom dplyr mutate_at rename
-#' @importFrom stringr str_split str_replace
+#' @importFrom stringr str_split str_replace str_to_upper
 #' @export
 cimis_format_location = function(d, format = c("DD", "HMS")) {
   format = match.arg(str_to_upper(format), c("DD", "HMS"))
@@ -306,9 +317,9 @@ cimis_format_location = function(d, format = c("DD", "HMS")) {
   } else {
     fun = function(x)
       as.numeric(str_split(x, " / ", simplify = TRUE)[, 2])
-    }
+  }
   rename(
     mutate_at(d, c("HmsLatitude", "HmsLongitude"), fun),
-    Latitude = .data$HmsLatitude, Longitude = .data$HmsLongitude
+    Latitude = "HmsLatitude", Longitude = "HmsLongitude"
   )
 }
