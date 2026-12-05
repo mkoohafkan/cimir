@@ -41,12 +41,6 @@ all.zipcodes.spatial.part = "SpatialWeb/GetAllSpatialZipCodes"
 #'   request ("WSN" or "SCS").
 #' @return A `tibble` object.
 #'
-#' @examples
-#' if(is_key_set()) {
-#'   cimis_data(targets = 170, start.date = Sys.Date() - 4,
-#'     end.date = Sys.Date() - 1)
-#' }
-#'
 #' @importFrom stringr str_c str_to_upper str_subset
 #' @importFrom purrr map imap keep
 #' @keywords internal

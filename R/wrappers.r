@@ -35,7 +35,7 @@ cimis_station = function(station) {
 #'   stations is returned.
 #'
 #' @importFrom purrr map map_dfr
-#' @importFrom dplyr as_tibble
+#' @importFrom dplyr as_tibble bind_rows
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
@@ -73,9 +73,16 @@ cimis_zipcode = function(zipcode) {
 #' Get CIMIS Data
 #'
 #' Download CIMIS data by station, zipcode, address, or coordinates.
+#'
 #' @param station.number A vector of station numbers.
 #' @inheritParams cimis_data
 #' @return A `tibble` object.
+#'
+#' @examples
+#' if(is_key_set()) {
+#'   cimis_data_by_station(station.number = 170, start.date = Sys.Date() - 4,
+#'     end.date = Sys.Date() - 1)
+#' }
 #'
 #' @export
 cimis_data_by_station = function(station.number, start.date, end.date,

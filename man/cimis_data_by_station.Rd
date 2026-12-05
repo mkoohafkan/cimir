@@ -37,3 +37,10 @@ A \code{tibble} object.
 \description{
 Download CIMIS data by station, zipcode, address, or coordinates.
 }
+\examples{
+if(is_key_set()) {
+  cimis_data_by_station(station.number = 170, start.date = Sys.Date() - 4,
+    end.date = Sys.Date() - 1)
+}
+
+}

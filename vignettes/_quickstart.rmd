@@ -66,20 +66,20 @@ cimis_spatial_zipcode()
 ```
 
 Once the stations or regions of interest are identified, 
-you can retrieve data using `cimis_data()`:
+you can retrieve data using `cimis_data_by_station()`:
 
 ```{r}
-cimis_data(targets = 170, start.date = "2018-09-25", end.date = "2018-10-01")
+cimis_data_by_station(targets = 170, start.date = "2018-09-25", end.date = "2018-10-01")
 ```
 
 The data are returned in tidy format, i.e. the `"Value"` column 
 displays the recorded value for the data item specified in the 
 `"Item"` column. The CIMIS Web API returns a predefined set of data 
 items by default, but custom item sets can also be passed to 
-`cimis_data()`. Data queries also support zipcodes, spatial coordinates 
+`cimis_data_by_station()`. Data queries also support zipcodes, spatial coordinates 
 (latitude and longitude, in decimal degrees) and street addresses, 
 as well as additional options for data units and data providers. See 
-`?cimis_data` and the 
+`?cimis_data_by_station` and the 
 [CIMIS Web API documentation](http://et.water.ca.gov/Rest/Index) for
 more information. 
 
@@ -92,7 +92,7 @@ Note that when mixed daily and hourly data is present in the dataframe,
 the daily values are assumed to correspond to midnight (00:00).
 
 ```{r}
-cimis_to_datetime(cimis_data(targets = 170, start.date = "2018-09-25",
+cimis_to_datetime(cimis_data_by_station(targets = 170, start.date = "2018-09-25",
   end.date = "2018-09-27", items = c("hly-soil-tmp", "day-air-tmp-avg")))
 ```
 

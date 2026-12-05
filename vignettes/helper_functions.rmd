@@ -1,7 +1,7 @@
 ---
 title: "Helper Functions"
 author: "Michael Koohafkan"
-date: "2026-12-04"
+date: "2026-12-05"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Helper Functions}
@@ -94,7 +94,7 @@ Now let's retrieve some data with `cimis_data()`:
 
 
 ``` r
-station.data = cimis_data(246, "2017-04-01", "2017-04-30",
+station.data = cimis_data_by_station(246, "2017-04-01", "2017-04-30",
   c("day-air-tmp-avg", "hly-air-tmp"))
 head(station.data)
 ```
