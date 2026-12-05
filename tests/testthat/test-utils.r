@@ -146,16 +146,6 @@ test_that("cimis_to_datetime replaces an NA Hour with midnight", {
   )
 })
 
-test_that("as_tibble_fix handles empty-list columns", {
-  result = as_tibble_fix(list(
-    empty = list(),
-    value = 1
-  ))
-
-  expect_named(result, c("empty", "value"))
-  expect_equal(nrow(result), 1L)
-  expect_identical(result$value, 1)
-})
 
 test_that("date_seq returns one range when the record limit is not reached", {
   result = date_seq(

@@ -32,19 +32,6 @@ empty.record = tibble(
   Unit = character(0)
 )
 
-#' Quick Fix to as_tibble
-#'
-#' Handle empty lists when coercing to tibble. See
-#' [tibble issue 851](https://github.com/tidyverse/tibble/issues/851).
-#'
-#' @param d An object to coerce to a tibble.
-#' @return a tibble.
-#' @importFrom purrr modify_if
-#' @keywords internal
-as_tibble_fix = function(d) {
-  as_tibble(modify_if(d, ~ identical(.x, list()),
-    ~ list(NULL)))
-}
 
 #' To Datetime
 #'
