@@ -1,13 +1,22 @@
 base.url = "https://et.water.ca.gov"
 wsn.part = "StationWeb"
 scs.part = "SpatialWeb"
-station.part = "GetStationByStationNumber"
+geo.part = "GeoStationWeb"
+
+info.station.part = "GetStationByStationNumber"
+
 data.station.part = "GetDataByStationNumber"
-zipcode.spatial.part = "GetSpatialZipCodeInfoByZipCode"
-zipcode.station.part = "GetStatoinZipCodeInfoByZipCode"
+data.address.part = "GetDataByAddresses"
+data.zipcode.part = "GetDataBySpatialZipCodes"
+
+data.geo.part = "GetDataByGeoStationZipCodes"
+
+info.zipcode.spatial.part = "GetSpatialZipCodeInfoByZipCode"
+info.zipcode.station.part = "GetStationZipCodeInfoByZipCode"
+
 all.stations.part = "GetAllStations"
-all.spatial.zipcodes.part = "GetAllSpatialZipCodes"
-all.station.zipcodes.part = "GetAllStationsZipCodes"
+all.zipcodes.spatial.part = "GetAllSpatialZipCodes"
+all.zipcodes.station.part = "GetAllStationsZipCodes"
 
 
 #' Query CIMIS Data

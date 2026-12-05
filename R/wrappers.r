@@ -20,7 +20,7 @@ cimis_station = function(station) {
     url = build_url(base.url, wsn.part, all.stations.part)
   } else {
     url = map(station, function(s) {
-      build_url(base.url, wsn.part, station.part,
+      build_url(base.url, wsn.part, info.station.part,
         params = list(stationNbr = s))
     })
   }
@@ -39,10 +39,10 @@ cimis_station = function(station) {
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = build_url(base.url, scs.part, all.spatial.zipcodes.part)
+    url = build_url(base.url, scs.part, all.zipcodes.spatial.part)
   } else {
     url = map(zipcode, function(z) {
-      build_url(base.url, scs.part, zipcode.spatial.part,
+      build_url(base.url, scs.part, info.zipcode.spatial.part,
         params = list(zipCode = z))
     })
   }
@@ -58,10 +58,10 @@ cimis_spatial_zipcode = function(zipcode) {
 #' @export
 cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = build_url(base.url, wsn.part, all.station.zipcodes.part)
+    url = build_url(base.url, wsn.part, all.zipcodes.station.part)
   } else {
     url = map(zipcode, function(z) {
-      build_url(base.url, wsn.part, zipcode.station.part,
+      build_url(base.url, wsn.part, info.zipcode.station.part,
         params = list(zipCode = z))
     })
   }
