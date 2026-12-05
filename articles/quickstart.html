@@ -88,7 +88,7 @@
                         <h4 data-toc-skip class="author">Michael
 Koohafkan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-04</h4>
+            <h4 data-toc-skip class="date">2026-12-05</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/mkoohafkan/cimir/blob/master/vignettes/quickstart.Rmd" class="external-link"><code>vignettes/quickstart.Rmd</code></a></small>
       <div class="hidden name"><code>quickstart.Rmd</code></div>
@@ -217,33 +217,21 @@ particular zipcode (or spatial zipcode) <code><a href="../reference/cimis_statio
 <span><span class="co">#&gt; 10 89019   2/20/2003   12/31/2030     True    </span></span>
 <span><span class="co">#&gt; # ℹ 1,705 more rows</span></span></code></pre></div>
 <p>Once the stations or regions of interest are identified, you can
-retrieve data using <code><a href="../reference/cimis_data.html">cimis_data()</a></code>:</p>
+retrieve data using <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data.html">cimis_data</a></span><span class="op">(</span>targets <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 98 × 13</span></span>
-<span><span class="co">#&gt;    Name  Type    Owner   Date       Julian Station Standard ZipCodes Scope Item </span></span>
-<span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;date&gt;      &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt;  1 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  2 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  3 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  4 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayD…</span></span>
-<span><span class="co">#&gt;  5 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  6 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayP…</span></span>
-<span><span class="co">#&gt;  7 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt;  8 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt;  9 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt; 10 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayS…</span></span>
-<span><span class="co">#&gt; # ℹ 88 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 3 more variables: Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_station</a></span><span class="op">(</span>targets <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Error in `cimis_data_by_station()`:</span></span>
+<span><span class="co">#&gt; ! unused argument (targets = 170)</span></span></code></pre></div>
 <p>The data are returned in tidy format, i.e. the <code>"Value"</code>
 column displays the recorded value for the data item specified in the
 <code>"Item"</code> column. The CIMIS Web API returns a predefined set
 of data items by default, but custom item sets can also be passed to
-<code><a href="../reference/cimis_data.html">cimis_data()</a></code>. Data queries also support zipcodes, spatial
-coordinates (latitude and longitude, in decimal degrees) and street
-addresses, as well as additional options for data units and data
-providers. See <code><a href="../reference/cimis_data.html">?cimis_data</a></code> and the <a href="http://et.water.ca.gov/Rest/Index" class="external-link">CIMIS Web API documentation</a>
-for more information.</p>
+<code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>. Data queries also support
+zipcodes, spatial coordinates (latitude and longitude, in decimal
+degrees) and street addresses, as well as additional options for data
+units and data providers. See <code><a href="../reference/cimis_data_by_station.html">?cimis_data_by_station</a></code> and
+the <a href="http://et.water.ca.gov/Rest/Index" class="external-link">CIMIS Web API
+documentation</a> for more information.</p>
 <p>When hourly data is retrieved, an additional column
 <code>"Hour"</code> is returned. If both hourly and daily data items are
 requested, the <code>"Hour"</code> column will be filled with
@@ -254,23 +242,10 @@ single <code>"Datetime"</code> column. Note that when mixed daily and
 hourly data is present in the dataframe, the daily values are assumed to
 correspond to midnight (00:00).</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_to_datetime.html">cimis_to_datetime</a></span><span class="op">(</span><span class="fu"><a href="../reference/cimis_data.html">cimis_data</a></span><span class="op">(</span>targets <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_to_datetime.html">cimis_to_datetime</a></span><span class="op">(</span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_station</a></span><span class="op">(</span>targets <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>,</span>
 <span>  end.date <span class="op">=</span> <span class="st">"2018-09-27"</span>, items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hly-soil-tmp"</span>, <span class="st">"day-air-tmp-avg"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 75 × 13</span></span>
-<span><span class="co">#&gt;    Name  Type   Owner Datetime            Julian Station Standard ZipCodes Scope</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt; &lt;dttm&gt;               &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;</span></span>
-<span><span class="co">#&gt;  1 cimis stati… wate… 2018-09-25 00:00:00    268 170     english  94529, … daily</span></span>
-<span><span class="co">#&gt;  2 cimis stati… wate… 2018-09-26 00:00:00    269 170     english  94529, … daily</span></span>
-<span><span class="co">#&gt;  3 cimis stati… wate… 2018-09-27 00:00:00    270 170     english  94529, … daily</span></span>
-<span><span class="co">#&gt;  4 cimis stati… wate… 2018-09-25 01:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt;  5 cimis stati… wate… 2018-09-25 02:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt;  6 cimis stati… wate… 2018-09-25 03:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt;  7 cimis stati… wate… 2018-09-25 04:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt;  8 cimis stati… wate… 2018-09-25 05:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt;  9 cimis stati… wate… 2018-09-25 06:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt; 10 cimis stati… wate… 2018-09-25 07:00:00    268 170     english  94529, … hour…</span></span>
-<span><span class="co">#&gt; # ℹ 65 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 4 more variables: Item &lt;chr&gt;, Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; Error in `cimis_data_by_station()`:</span></span>
+<span><span class="co">#&gt; ! unused argument (targets = 170)</span></span></code></pre></div>
 <p>CIMIS data sometimes includes quality control flags in the
 <code>Qc</code> column that indicate potential issues with returned
 data. Descriptions of these flags can be retrieved
