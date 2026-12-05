@@ -23,7 +23,7 @@ all CIMIS data is based on Pacific Standard Time (PST).
 }
 \examples{
 if(is_key_set()) {
-  d = cimis_data_by_station(targets = 170, start.date = Sys.Date() - 4,
+  d = cimis_data_by_station(station.number = 170, start.date = Sys.Date() - 4,
     end.date = Sys.Date() - 1, items = "hly-air-tmp")
   cimis_to_datetime(d)
 }
