@@ -40,7 +40,6 @@ parse_station_record_set = function(set) {
 }
 
 
-
 #' Parse ZipCode Record
 #'
 #' Parse a JSON record for a single zipcode into a tibble.
@@ -48,8 +47,11 @@ parse_station_record_set = function(set) {
 #' @param record A JSON list structure.
 #' @return A `tibble` object.
 #'
+#' @importFrom dplyr as_tibble
 #' @keywords internal
-parse_zipcode_record = as_tibble
+parse_zipcode_record = function(record) {
+  as_tibble(record)
+}
 
 
 #' Parse ZipCode Record Set
