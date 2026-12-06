@@ -307,7 +307,7 @@ the surrounding community.  <br> |</p>
 <th align="left">Standard</th>
 <th align="left">ZipCodes</th>
 <th align="left">Scope</th>
-<th align="left">Item</th>
+<th align="left">DataItem</th>
 <th align="right">Value</th>
 <th align="left">Qc</th>
 <th align="left">Unit</th>
@@ -446,7 +446,7 @@ using <code><a href="../reference/cimis_to_datetime.html">cimis_to_datetime()</a
 <th align="left">Standard</th>
 <th align="left">ZipCodes</th>
 <th align="left">Scope</th>
-<th align="left">Item</th>
+<th align="left">DataItem</th>
 <th align="right">Value</th>
 <th align="left">Qc</th>
 <th align="left">Unit</th>
@@ -567,7 +567,7 @@ automatically into a series of smaller queries using
 <p>The queries can then be run in sequence using
 e.g. <code><a href="https://rdrr.io/r/base/mapply.html" class="external-link">mapply()</a></code> or <code><a href="https://purrr.tidyverse.org/reference/pmap.html" class="external-link">purrr::pmap()</a></code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html" class="external-link">pmap_dfr</a></span><span class="op">(</span><span class="va">queries</span>, <span class="va">cimis_data</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/pmap.html" class="external-link">pmap</a></span><span class="op">(</span><span class="va">queries</span>, <span class="va">cimis_data_by_station</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p>Note that the CIMIS API may reject your requests if you submit too
 many queries in a short period of time.</p>
   </div>

@@ -7,7 +7,6 @@
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
 <url><loc>/reference/basic_query.html</loc></url>
-<url><loc>/reference/bind_records.html</loc></url>
 <url><loc>/reference/build_url.html</loc></url>
 <url><loc>/reference/cimir.html</loc></url>
 <url><loc>/reference/cimir_handle.html</loc></url>
@@ -22,7 +21,12 @@
 <url><loc>/reference/cimis_station.html</loc></url>
 <url><loc>/reference/cimis_to_datetime.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
-<url><loc>/reference/record_to_df.html</loc></url>
+<url><loc>/reference/parse_record.html</loc></url>
+<url><loc>/reference/parse_record_set.html</loc></url>
+<url><loc>/reference/parse_station_record.html</loc></url>
+<url><loc>/reference/parse_station_record_set.html</loc></url>
+<url><loc>/reference/parse_zipcode_record.html</loc></url>
+<url><loc>/reference/parse_zipcode_record_set.html</loc></url>
 <url><loc>/reference/set_key.html</loc></url>
 </urlset>
 

@@ -164,6 +164,10 @@ use the function <code><a href="../reference/cimis_items.html">cimis_items()</a>
 <p>To get a list of station IDs, use <code><a href="../reference/cimis_station.html">cimis_station()</a></code>:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_station.html">cimis_station</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in stri_c(list(list()), sep = sep, collapse = collapse): argument is</span></span>
+<span><span class="co">#&gt; not an atomic vector; coercing</span></span>
+<span><span class="co">#&gt; Warning in stri_c(list(list()), sep = sep, collapse = collapse): argument is</span></span>
+<span><span class="co">#&gt; not an atomic vector; coercing</span></span>
 <span><span class="co">#&gt; # A tibble: 276 × 15</span></span>
 <span><span class="co">#&gt;    StationNbr Name        City  RegionalOffice County ConnectDate DisconnectDate</span></span>
 <span><span class="co">#&gt;    &lt;chr&gt;      &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;          &lt;chr&gt;  &lt;date&gt;      &lt;date&gt;        </span></span>
@@ -189,50 +193,50 @@ particular zipcode (or spatial zipcode) <code><a href="../reference/cimis_statio
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_station.html">cimis_zipcode</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1,526 × 5</span></span>
 <span><span class="co">#&gt;    StationNbr ZipCode ConnectDate DisconnectDate IsActive</span></span>
-<span><span class="co">#&gt;         &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;       &lt;chr&gt;          &lt;chr&gt;   </span></span>
-<span><span class="co">#&gt;  1         99 90401   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  2         99 90402   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  3         99 90403   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  4         99 90404   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  5         99 90405   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  6         99 90406   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  7         99 90407   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  8         99 90408   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt;  9         99 90409   12/11/1992  5/8/2050       True    </span></span>
-<span><span class="co">#&gt; 10         99 90410   12/11/1992  5/8/2050       True    </span></span>
+<span><span class="co">#&gt;         &lt;int&gt; &lt;chr&gt;   &lt;date&gt;      &lt;date&gt;         &lt;lgl&gt;   </span></span>
+<span><span class="co">#&gt;  1         99 90401   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  2         99 90402   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  3         99 90403   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  4         99 90404   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  5         99 90405   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  6         99 90406   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  7         99 90407   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  8         99 90408   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt;  9         99 90409   1992-12-11  2050-05-08     TRUE    </span></span>
+<span><span class="co">#&gt; 10         99 90410   1992-12-11  2050-05-08     TRUE    </span></span>
 <span><span class="co">#&gt; # ℹ 1,516 more rows</span></span>
 <span><span class="fu"><a href="../reference/cimis_station.html">cimis_spatial_zipcode</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1,715 × 4</span></span>
 <span><span class="co">#&gt;    ZipCode ConnectDate DisconnectDate IsActive</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;   &lt;chr&gt;       &lt;chr&gt;          &lt;chr&gt;   </span></span>
-<span><span class="co">#&gt;  1 85328   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  2 85334   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  3 85344   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  4 85364   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  5 85365   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  6 86440   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  7 89003   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  8 89010   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt;  9 89013   2/20/2003   12/31/2030     True    </span></span>
-<span><span class="co">#&gt; 10 89019   2/20/2003   12/31/2030     True    </span></span>
+<span><span class="co">#&gt;    &lt;chr&gt;   &lt;date&gt;      &lt;date&gt;         &lt;lgl&gt;   </span></span>
+<span><span class="co">#&gt;  1 85328   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  2 85334   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  3 85344   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  4 85364   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  5 85365   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  6 86440   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  7 89003   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  8 89010   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt;  9 89013   2003-02-20  2030-12-31     TRUE    </span></span>
+<span><span class="co">#&gt; 10 89019   2003-02-20  2030-12-31     TRUE    </span></span>
 <span><span class="co">#&gt; # ℹ 1,705 more rows</span></span></code></pre></div>
 <p>Once the stations or regions of interest are identified, you can
 retrieve data using <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_station</a></span><span class="op">(</span>station.number <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 98 × 13</span></span>
-<span><span class="co">#&gt;    Name  Type    Owner   Date       Julian Station Standard ZipCodes Scope Item </span></span>
-<span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;date&gt;      &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;</span></span>
-<span><span class="co">#&gt;  1 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  2 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  3 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  4 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayD…</span></span>
-<span><span class="co">#&gt;  5 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayA…</span></span>
-<span><span class="co">#&gt;  6 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayP…</span></span>
-<span><span class="co">#&gt;  7 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt;  8 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt;  9 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayR…</span></span>
-<span><span class="co">#&gt; 10 cimis station water.… 2018-09-25    268 170     english  94529, … daily DayS…</span></span>
+<span><span class="co">#&gt;    Name  Type   Owner Date       Julian Station Standard ZipCodes Scope DataItem</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt; &lt;date&gt;      &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;   </span></span>
+<span><span class="co">#&gt;  1 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  2 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  3 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  4 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayDewP…</span></span>
+<span><span class="co">#&gt;  5 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayAsce…</span></span>
+<span><span class="co">#&gt;  6 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayPrec…</span></span>
+<span><span class="co">#&gt;  7 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayRelH…</span></span>
+<span><span class="co">#&gt;  8 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayRelH…</span></span>
+<span><span class="co">#&gt;  9 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayRelH…</span></span>
+<span><span class="co">#&gt; 10 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DaySoil…</span></span>
 <span><span class="co">#&gt; # ℹ 88 more rows</span></span>
 <span><span class="co">#&gt; # ℹ 3 more variables: Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
 <p>The data are returned in tidy format, i.e. the <code>"Value"</code>
@@ -271,7 +275,7 @@ correspond to midnight (00:00).</p>
 <span><span class="co">#&gt;  9 cimis stati… wate… 2018-09-25 06:00:00    268 170     english  94529, … hour…</span></span>
 <span><span class="co">#&gt; 10 cimis stati… wate… 2018-09-25 07:00:00    268 170     english  94529, … hour…</span></span>
 <span><span class="co">#&gt; # ℹ 65 more rows</span></span>
-<span><span class="co">#&gt; # ℹ 4 more variables: Item &lt;chr&gt;, Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt; # ℹ 4 more variables: DataItem &lt;chr&gt;, Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
 <p>CIMIS data sometimes includes quality control flags in the
 <code>Qc</code> column that indicate potential issues with returned
 data. Descriptions of these flags can be retrieved
