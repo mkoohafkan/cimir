@@ -142,3 +142,33 @@ test_that("cimis_data_by_address works", {
   expect_type(result$Unit, "character")
 
 })
+
+
+test_that("cimis_data_by_address works without address names", {
+
+  skip_if_offline(basename(base.url))
+
+  addresses = c(
+    "1315 10th Street Sacramento, CA 95814",
+    "6925 Hollywood Boulevard, Los Angeles, CA 90028"
+  )
+
+  result = cimis_data_by_address(
+    address = addresses,
+    start.date = "2010-01-01",
+    end.date = "2010-01-05"
+  )
+
+  expect_contains(
+    names(result),
+    c("Date", "Address", "DataItem", "Value", "Qc", "Unit")
+  )
+  expect_s3_class(result$Date, "Date")
+  expect_type(result$Address, "character")
+  expect_type(result$DataItem, "character")
+  expect_type(result$Value, "double")
+  expect_type(result$Qc, "character")
+  expect_type(result$Unit, "character")
+
+})
+

@@ -88,6 +88,9 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
 
     address.names = curl_escape(names(targets))
     address.strings = curl_escape(unname(targets))
+    if (length(address.names) != length(address.strings)) {
+      address.names = rep("", length(address.strings))
+    }
 
     address.targets = str_c(
       sprintf("addr-name=%s,addr=%s", address.names, address.strings),
