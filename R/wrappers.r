@@ -154,8 +154,6 @@ cimis_data_by_coordinates = function(coords, start.date, end.date, items,
 cimis_data_by_address = function(address, start.date, end.date, items,
   measure.unit = c("E", "M")) {
 
-  stop("Not implemented.")
-
   if (missing(items)) {
     items = default.spatial.items
   }

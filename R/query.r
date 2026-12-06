@@ -43,6 +43,7 @@ all.zipcodes.spatial.part = "SpatialWeb/GetAllSpatialZipCodes"
 #'
 #' @importFrom stringr str_c str_to_upper str_subset
 #' @importFrom purrr map imap keep
+#' @importFrom curl curl_escape
 #' @keywords internal
 cimis_data = function(endpoint, targets, start.date, end.date, items,
   prefer = c("WSN", "SCS"), measure.unit = c("E", "M")) {
@@ -85,8 +86,11 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
 
   } else if (identical(endpoint, data.address.spatial.part)) {
 
+    address.names = curl_escape(names(targets))
+    address.strings = curl_escape(unname(targets))
+
     address.targets = str_c(
-      sprintf("addr-name=%s,addr=%s", names(targets), unname(targets)),
+      sprintf("addr-name=%s,addr=%s", address.names, address.strings),
       collapse = ";"
     )
 
