@@ -93,10 +93,6 @@ To get a list of station IDs, use  `cimis_station()`:
 
 ``` r
 cimis_station()
-#> Warning in stri_c(list(list()), sep = sep, collapse = collapse): argument is
-#> not an atomic vector; coercing
-#> Warning in stri_c(list(list()), sep = sep, collapse = collapse): argument is
-#> not an atomic vector; coercing
 #> # A tibble: 276 × 15
 #>    StationNbr Name        City  RegionalOffice County ConnectDate DisconnectDate
 #>    <chr>      <chr>       <chr> <chr>          <chr>  <date>      <date>        

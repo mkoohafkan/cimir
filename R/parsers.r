@@ -16,7 +16,7 @@ record.meta.names = c("Date", "Julian", "Hour", "Station",
 #' @keywords internal
 parse_station_record = function(record) {
   as_tibble(modify_at(record, "ZipCodes", function(x)
-      str_c(x, collapse = ", ")))
+      str_c(unlist(x), collapse = ", ")))
 }
 
 
@@ -87,7 +87,6 @@ parse_zipcode_record_set = function(set) {
 #' @importFrom purrr map
 #' @keywords internal
 parse_record = function(record) {
-
   meta.available = intersect(names(record), record.meta.names)
   data.available = setdiff(names(record), meta.available)
 
