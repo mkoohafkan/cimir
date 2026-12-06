@@ -88,7 +88,7 @@
                         <h4 data-toc-skip class="author">Michael
 Koohafkan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-05</h4>
+            <h4 data-toc-skip class="date">2026-12-06</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/mkoohafkan/cimir/blob/master/vignettes/quickstart.Rmd" class="external-link"><code>vignettes/quickstart.Rmd</code></a></small>
       <div class="hidden name"><code>quickstart.Rmd</code></div>
@@ -183,8 +183,8 @@ use the function <code><a href="../reference/cimis_items.html">cimis_items()</a>
 <span><span class="co">#&gt; #   SitingDesc &lt;chr&gt;</span></span></code></pre></div>
 <p>To get metadata for a subset of stations, simply pass a vector of
 station IDs. You can also query metadata for stations associated with a
-particular zipcode (or spatial zipcode) <code><a href="../reference/cimis_station.html">cimis_zipcode()</a></code> and
-<code><a href="../reference/cimis_station.html">cimis_spatial_zipcode()</a></code>:</p>
+particular zipcode (or spatial zipcode) via
+<code><a href="../reference/cimis_station.html">cimis_zipcode()</a></code>:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_station.html">cimis_zipcode</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1,526 × 5</span></span>
@@ -201,7 +201,7 @@ particular zipcode (or spatial zipcode) <code><a href="../reference/cimis_statio
 <span><span class="co">#&gt;  9         99 90409   1992-12-11  2050-05-08     TRUE    </span></span>
 <span><span class="co">#&gt; 10         99 90410   1992-12-11  2050-05-08     TRUE    </span></span>
 <span><span class="co">#&gt; # ℹ 1,516 more rows</span></span>
-<span><span class="fu"><a href="../reference/cimis_station.html">cimis_spatial_zipcode</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/cimis_station.html">cimis_zipcode</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"spatial"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 1,715 × 4</span></span>
 <span><span class="co">#&gt;    ZipCode ConnectDate DisconnectDate IsActive</span></span>
 <span><span class="co">#&gt;    &lt;chr&gt;   &lt;date&gt;      &lt;date&gt;         &lt;lgl&gt;   </span></span>
