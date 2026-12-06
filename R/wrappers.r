@@ -131,7 +131,6 @@ cimis_data_by_zipcode = function(zipcode, start.date, end.date, items,
 #' @rdname cimis_data_by_station
 #'
 #' @param coords A two-column matrix of latitudes and longitudes.
-#'   or spatial estimates ("spatial").
 #'
 #' @export
 cimis_data_by_coordinates = function(coords, start.date, end.date, items,
@@ -142,6 +141,26 @@ cimis_data_by_coordinates = function(coords, start.date, end.date, items,
   }
 
   cimis_data(data.coordinates.spatial.part, coords,
+    start.date, end.date, items, measure.unit = measure.unit)
+
+}
+
+
+#' @rdname cimis_data_by_station
+#'
+#' @param address A named vector or list of addresses.
+#'
+#' @export
+cimis_data_by_address = function(address, start.date, end.date, items,
+  measure.unit = c("E", "M")) {
+
+  stop("Not implemented.")
+
+  if (missing(items)) {
+    items = default.spatial.items
+  }
+
+  cimis_data(data.address.spatial.part, address,
     start.date, end.date, items, measure.unit = measure.unit)
 
 }

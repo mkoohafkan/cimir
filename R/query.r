@@ -7,7 +7,7 @@ data.station.part = "StationWeb/GetDataByStationNumber"
 data.zipcode.station.part = "StationWeb/GetDataByStationZipCodes"
 data.zipcode.spatial.part = "SpatialWeb/GetDataBySpatialZipCodes"
 data.coordinates.spatial.part = "SpatialWeb/GetDataBySpatialCoordinates"
-data.address.part = "SpatialWeb/GetDataByAddresses"
+data.address.spatial.part = "SpatialWeb/GetDataByAddresses"
 
 data.geo.part = "GeoStationWeb/GetDataByGeoStationZipCodes"
 
@@ -83,7 +83,7 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
       unitOfMeasure = measure.unit
     )
 
-  } else if (identical(endpoint, data.address.part)) {
+  } else if (identical(endpoint, data.address.spatial.part)) {
 
     address.targets = str_c(
       sprintf("addr-name=%s,addr=%s", names(targets), unname(targets)),

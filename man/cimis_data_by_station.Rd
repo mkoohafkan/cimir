@@ -4,6 +4,7 @@
 \alias{cimis_data_by_station}
 \alias{cimis_data_by_zipcode}
 \alias{cimis_data_by_coordinates}
+\alias{cimis_data_by_address}
 \title{Get CIMIS Data}
 \usage{
 cimis_data_by_station(
@@ -25,6 +26,14 @@ cimis_data_by_zipcode(
 
 cimis_data_by_coordinates(
   coords,
+  start.date,
+  end.date,
+  items,
+  measure.unit = c("E", "M")
+)
+
+cimis_data_by_address(
+  address,
   start.date,
   end.date,
   items,
@@ -55,8 +64,9 @@ values being returned in Fahrenheit rather than Celsius.}
 \item{type}{The data type to retrieve: station records ("station")
 or spatial estimates ("spatial").}
 
-\item{coords}{A two-column matrix of latitudes and longitudes.
-or spatial estimates ("spatial").}
+\item{coords}{A two-column matrix of latitudes and longitudes.}
+
+\item{address}{A named vector or list of addresses.}
 }
 \value{
 A \code{tibble} object.

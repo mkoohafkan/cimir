@@ -91,7 +91,7 @@ test_that("cimis_data_by_zipcode (spatial) works", {
 })
 
 
-test_that("Cimis_data_by_coordinates works", {
+test_that("cimis_data_by_coordinates works", {
   skip_if_offline(basename(base.url))
 
   result = cimis_data_by_coordinates(
@@ -102,7 +102,22 @@ test_that("Cimis_data_by_coordinates works", {
 
 })
 
-##  targets = list(
-##    "State Capitol" = "1315 10th Street Sacramento, CA 95814",
-##    "Grauman's Chinese Theatre" = "6925 Hollywood Boulevard, Los Angeles, CA 90028"
-##  )
+
+test_that("cimis_data_by_address works", {
+
+  skip("Not implemented")
+
+  skip_if_offline(basename(base.url))
+
+  addresses = c(
+    "State Capitol" = "1315 10th Street Sacramento, CA 95814",
+    "Grauman's Chinese Theatre" = "6925 Hollywood Boulevard, Los Angeles, CA 90028"
+  )
+
+  result = cimis_data_by_address(
+    address = addresses,
+    start.date = "2010-01-01",
+    end.date = "2010-01-05"
+  )
+
+})
