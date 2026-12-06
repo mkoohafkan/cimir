@@ -63,11 +63,21 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
 
 
   # format targets and parameters by endpoint
-  if (endpoint %in% c(data.station.part, data.zipcode.station.part)) {
-    numbered.targets = str_c(targets, collapse = ",")
+  if (identical(endpoint, data.station.part)) {
+    station.targets = str_c(targets, collapse = ",")
 
     param.list = list(
-      stationNbrs = numbered.targets,
+      stationNbrs = station.targets,
+      startDate = start.date,
+      endDate = end.date,
+      unitOfMeasure = measure.unit
+    )
+
+  } else if (endpoint %in% c(data.zipcode.station.part, data.zipcode.spatial.part)) {
+    zipcode.targets = str_c(targets, collapse = ",")
+
+    param.list = list(
+      ZipCodes = zipcode.targets,
       startDate = start.date,
       endDate = end.date,
       unitOfMeasure = measure.unit

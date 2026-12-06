@@ -106,7 +106,7 @@ cimis_data_by_station = function(station.number, start.date, end.date,
 #'
 #' @export
 cimis_data_by_zipcode = function(zipcode, start.date, end.date, items,
-  measure.unit, type = c("station", "spatial")) {
+  measure.unit = c("E", "M"), type = c("station", "spatial")) {
 
   type = match.arg(type, c("station", "spatial"))
 
