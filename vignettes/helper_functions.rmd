@@ -101,7 +101,7 @@ head(station.data)
 
 
 
-|Name  |Type    |Owner        |Date       | Julian|Station |Standard |ZipCodes     |Scope |Item         | Value|Qc |Unit |Hour |
+|Name  |Type    |Owner        |Date       | Julian|Station |Standard |ZipCodes     |Scope |DataItem     | Value|Qc |Unit |Hour |
 |:-----|:-------|:------------|:----------|------:|:-------|:--------|:------------|:-----|:------------|-----:|:--|:----|:----|
 |cimis |station |water.ca.gov |2017-04-01 |     91|246     |english  |96133, 96120 |daily |DayAirTmpAvg |  42.8|   |(°F) |NA   |
 |cimis |station |water.ca.gov |2017-04-02 |     92|246     |english  |96133, 96120 |daily |DayAirTmpAvg |  45.7|   |(°F) |NA   |
@@ -126,7 +126,7 @@ head(station.data)
 
 
 
-|Name  |Type    |Owner        |Datetime   | Julian|Station |Standard |ZipCodes     |Scope |Item         | Value|Qc |Unit |
+|Name  |Type    |Owner        |Datetime   | Julian|Station |Standard |ZipCodes     |Scope |DataItem     | Value|Qc |Unit |
 |:-----|:-------|:------------|:----------|------:|:-------|:--------|:------------|:-----|:------------|-----:|:--|:----|
 |cimis |station |water.ca.gov |2017-04-01 |     91|246     |english  |96133, 96120 |daily |DayAirTmpAvg |  42.8|   |(°F) |
 |cimis |station |water.ca.gov |2017-04-02 |     92|246     |english  |96133, 96120 |daily |DayAirTmpAvg |  45.7|   |(°F) |
@@ -165,7 +165,7 @@ The queries can then be run in sequence using e.g. `mapply()` or
 
 
 ``` r
-purrr::pmap_dfr(queries, cimis_data)
+rbind(purrr::pmap(queries, cimis_data_by_station))
 ```
 
 Note that the CIMIS API may reject your requests if you submit too many 

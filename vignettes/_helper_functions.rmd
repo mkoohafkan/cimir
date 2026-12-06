@@ -101,7 +101,7 @@ The queries can then be run in sequence using e.g. `mapply()` or
 `purrr::pmap()`:
 
 ```{r eval = FALSE}
-purrr::pmap_dfr(queries, cimis_data)
+rbind(purrr::pmap(queries, cimis_data_by_station))
 ```
 
 Note that the CIMIS API may reject your requests if you submit too many 
