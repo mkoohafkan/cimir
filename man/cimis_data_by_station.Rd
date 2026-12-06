@@ -3,6 +3,7 @@
 \name{cimis_data_by_station}
 \alias{cimis_data_by_station}
 \alias{cimis_data_by_zipcode}
+\alias{cimis_data_by_coordinates}
 \title{Get CIMIS Data}
 \usage{
 cimis_data_by_station(
@@ -18,8 +19,16 @@ cimis_data_by_zipcode(
   start.date,
   end.date,
   items,
-  measure.unit,
+  measure.unit = c("E", "M"),
   type = c("station", "spatial")
+)
+
+cimis_data_by_coordinates(
+  coords,
+  start.date,
+  end.date,
+  items,
+  measure.unit = c("E", "M")
 )
 }
 \arguments{
@@ -44,6 +53,9 @@ values being returned in Fahrenheit rather than Celsius.}
 \item{zipcode}{A vector of zipcodes.}
 
 \item{type}{The data type to retrieve: station records ("station")
+or spatial estimates ("spatial").}
+
+\item{coords}{A two-column matrix of latitudes and longitudes.
 or spatial estimates ("spatial").}
 }
 \value{
