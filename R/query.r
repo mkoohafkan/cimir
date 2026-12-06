@@ -111,8 +111,8 @@ cimis_data = function(endpoint, targets, start.date, end.date, items,
         params = c(param.list, extra.params))
     }
   )
-  result = map(url, basic_query)
-  map_dfr(result, bind_records)
+  result = map(unname(url), basic_query)
+  bind_rows(map(result, parse_record_set))
 }
 
 

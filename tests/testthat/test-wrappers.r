@@ -7,12 +7,16 @@ test_that("cimis_data_by_station returns tidy columns with expected types", {
     end.date = "2018-10-01"
   )
 
-  expect_contains(names(result), c("Date", "Item", "Value", "Qc", "Unit"))
+  expect_contains(
+    names(result),
+    c("Date", "Station", "DataItem", "Value", "Qc", "Unit")
+  )
   expect_s3_class(result$Date, "Date")
-  expect_type(result$Item, "character")
+  expect_type(result$DataItem, "character")
   expect_type(result$Value, "double")
   expect_type(result$Qc, "character")
   expect_type(result$Unit, "character")
+  expect_all_equal(result$Station, "170")
 })
 
 
@@ -28,12 +32,12 @@ test_that("mixed daily and hourly data has an Hour column", {
 
   expect_contains(
     names(result),
-    c("Date", "Item", "Value", "Qc", "Unit", "Hour")
+    c("Date", "Station", "DataItem", "Value", "Qc", "Unit", "Hour")
   )
   expect_type(result$Hour, "character")
 
-  daily = result$Item == "DayAirTmpAvg"
-  hourly = result$Item == "HlySoilTmp"
+  daily = result$DataItem == "DayAirTmpAvg"
+  hourly = result$DataItem == "HlySoilTmp"
 
   expect_all_true(is.na(result$Hour[daily]))
   expect_all_true(!is.na(result$Hour[hourly]))

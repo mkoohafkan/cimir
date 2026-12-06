@@ -32,12 +32,6 @@ empty.record = tibble(
   Unit = character(0)
 )
 
-#' @importFrom dplyr bind_rows
-#' @importFrom purrr map
-map_and_bind = function(x, .f) {
-  bind_rows(map(x, .f))
-}
-
 
 #' To Datetime
 #'
@@ -76,79 +70,6 @@ cimis_to_datetime = function(d) {
   )
 }
 
-
-#' Record to Data Frame
-#'
-#' Convert a single record, containing one or more data items, to a to
-#' a single data frame.
-#'
-#' @param record A single CIMIS record, in list format.
-#' @return A data frame. The column `"Item"` identifies the data item.
-#'
-#' @importFrom tidyr unnest
-#' @importFrom dplyr mutate bind_rows setdiff as_tibble
-#' @importFrom purrr map
-#' @importFrom rlang .data
-#' @keywords internal
-record_to_df = function(record) {
-  if (identical(record, list())) {
-    return(empty.record)
-  }
-  fixed = c("Date", "Hour", "Julian", "Station", "Standard",
-    "ZipCodes", "Scope")
-  data.names = setdiff(names(record), fixed)
-  other.names = setdiff(names(record), data.names)
-  unnest(mutate(as_tibble(record[other.names]),
-    Date = as.Date(.data$Date),
-    Julian = as.integer(.data$Julian),
-    Data = list(bind_rows(map(record[data.names], as_tibble),
-      .id = "Item"))
-  ), cols = c("Data"))
-}
-
-station_to_df = function(record) {
-  if (identical(record, list())) {
-    return(empty.station)
-  }
-  # need to wrap ZipCodes element in a list
-  record[["ZipCodes"]] = list(record[["ZipCodes"]])
-
-  mutate(as_tibble(record),
-    ConnectDate = as.Date(.data$ConnectDate, format = "%m/%d/%Y"),
-    DisconnectDate = as.Date(.data$DisconnectDate, format = "%m/%d/%Y"),
-    IsActive = as.logical(.data$IsActive),
-    IsEtoStation = as.logical(.data$IsEtoStation),
-    # follow format of station data download
-    ZipCodes = paste(unlist(.data$ZipCodes), collapse = ", ")
-  )
-
-}
-
-
-#' Bind Records
-#'
-#' Bind CIMIS records into a single data frame. This function
-#'   is used internally.
-#'
-#' @param result CIMIS query results.
-#' @return A data frame.
-#'
-#' @importFrom tidyr unnest
-#' @importFrom purrr map map_dfr
-#' @importFrom dplyr mutate across as_tibble case_when matches
-#'   across matches
-#' @importFrom rlang .data
-#' @keywords internal
-bind_records = function(result) {
-  mutate(
-    unnest(
-      mutate(map_dfr(result[[c("Data", "Providers")]], as_tibble),
-            Records = map(.data$Records, record_to_df)),
-      cols = "Records"
-    ),
-    across(matches("Value"), as.numeric)
-  )
-}
 
 #' Split CIMIS Query
 #'

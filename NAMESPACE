@@ -24,12 +24,15 @@ importFrom(curl,
 )
 importFrom(dplyr,
   across,
+  all_of,
   as_tibble,
+  bind_cols,
   bind_rows,
   case_when,
+  ends_with,
   filter,
   if_else,
-  matches,
+  intersect,
   mutate,
   mutate_at,
   n,
@@ -43,7 +46,7 @@ importFrom(purrr,
   imap,
   keep,
   map,
-  map_dfr
+  modify_at
 )
 importFrom(rlang,.data)
 importFrom(stringr,
@@ -56,7 +59,6 @@ importFrom(stringr,
   str_to_title,
   str_to_upper
 )
-importFrom(tidyr,unnest)
 importFrom(utils,
   head,
   tail

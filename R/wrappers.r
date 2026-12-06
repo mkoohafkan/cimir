@@ -12,8 +12,8 @@
 #'   cimis_zipcode()
 #'   cimis_spatial_zipcode()
 #' }
-#' @importFrom purrr map map_dfr
-#' @importFrom dplyr as_tibble
+#' @importFrom purrr map
+#' @importFrom dplyr as_tibble bind_rows
 #' @export
 cimis_station = function(station) {
   if (missing(station)) {
@@ -25,7 +25,7 @@ cimis_station = function(station) {
     })
   }
   result = map(url, basic_query)
-  map_dfr(result, function(s) map_dfr(s$Stations, station_to_df))
+  bind_rows(map(result, parse_station_record_set))
 }
 
 
@@ -34,7 +34,7 @@ cimis_station = function(station) {
 #' @param zipcode The (spatial) zip code. If missing, metadata for all
 #'   stations is returned.
 #'
-#' @importFrom purrr map map_dfr
+#' @importFrom purrr map
 #' @importFrom dplyr as_tibble bind_rows
 #' @export
 cimis_spatial_zipcode = function(zipcode) {
@@ -47,13 +47,13 @@ cimis_spatial_zipcode = function(zipcode) {
     })
   }
   result = map(url, basic_query)
-  map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
+  bind_rows(map(result, parse_zipcode_record_set))
 }
 
 
 #' @rdname cimis_station
 #'
-#' @importFrom purrr map map_dfr
+#' @importFrom purrr map
 #' @importFrom dplyr as_tibble
 #' @export
 cimis_zipcode = function(zipcode) {
@@ -66,7 +66,7 @@ cimis_zipcode = function(zipcode) {
     })
   }
   result = map(url, basic_query)
-  map_dfr(result, function(s) map_dfr(s$ZipCodes, as_tibble))
+  bind_rows(map(result, parse_zipcode_record_set))
 }
 
 
