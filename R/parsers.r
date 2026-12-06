@@ -6,7 +6,7 @@ record.meta.names = c("Date", "Julian", "Hour", "Station",
 #' Parse Station Record
 #'
 #' Parse a JSON record for a single station into a tibble.
-#' 
+#'
 #' @param record A JSON list structure.
 #' @return A `tibble` object.
 #'
@@ -19,10 +19,11 @@ parse_station_record = function(record) {
       str_c(x, collapse = ", ")))
 }
 
+
 #' Parse Station Record Set
 #'
 #' Parse a JSON record set for stations into a tibble.
-#' 
+#'
 #' @param set A JSON list structure.
 #' @return A `tibble` object.
 #'
@@ -43,7 +44,7 @@ parse_station_record_set = function(set) {
 #' Parse ZipCode Record
 #'
 #' Parse a JSON record for a single zipcode into a tibble.
-#' 
+#'
 #' @param record A JSON list structure.
 #' @return A `tibble` object.
 #'

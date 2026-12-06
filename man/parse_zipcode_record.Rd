@@ -4,14 +4,7 @@
 \alias{parse_zipcode_record}
 \title{Parse ZipCode Record}
 \usage{
-parse_zipcode_record(
-  x,
-  ...,
-  .rows = NULL,
-  .name_repair = c("check_unique", "unique", "universal", "minimal", "unique_quiet",
-    "universal_quiet"),
-  rownames = pkgconfig::get_config("tibble::rownames", NULL)
-)
+parse_zipcode_record(record)
 }
 \arguments{
 \item{record}{A JSON list structure.}
