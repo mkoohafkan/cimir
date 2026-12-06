@@ -61,6 +61,20 @@
     </div>
 
     <div class="section level2">
+<h2 class="page-header" data-toc-text="0.6-0" id="cimir-06-0-2026-12-04">cimir 0.6-0 (2026-12-04)<a class="anchor" aria-label="anchor" href="#cimir-06-0-2026-12-04"></a></h2>
+<p>This update addresses changes to the CIMIS REST API.</p>
+<ul><li>
+<strong>(Breaking change)</strong> Function <code><a href="../reference/cimis_data.html">cimis_data()</a></code> is now internal. Use functions <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>, <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_zipcode()</a></code>, <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_coordinates()</a></code>, and <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_address()</a></code> instead.</li>
+<li>
+<strong>(Breaking change)</strong> Data field “Items” has been renamed to “DataItems” for consistency with API.</li>
+<li>
+<strong>(Breaking change)</strong> Removed defunct functions.</li>
+<li>Redesigned the JSON parsing logic for new API.</li>
+<li>Removed <code>glue</code> and <code>tidyr</code> dependencies.</li>
+<li>Updated available CIMIS data items. “CIMIS ETo” daily and hourly data items have been removed from the CIMIS API (Use <code>day-asce-eto</code> or <code>hly-asce-eto</code> instead).</li>
+<li>Added tests.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="page-header" data-toc-text="0.4-1" id="cimir-04-1-2021-02-17">cimir 0.4-1 (2021-02-17)<small>2021-02-17</small><a class="anchor" aria-label="anchor" href="#cimir-04-1-2021-02-17"></a></h2>
 <p>This patch provides better handling of queries that return empty record sets.</p>
 </div>
