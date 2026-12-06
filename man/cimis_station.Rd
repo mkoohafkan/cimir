@@ -2,22 +2,22 @@
 % Please edit documentation in R/wrappers.r
 \name{cimis_station}
 \alias{cimis_station}
-\alias{cimis_spatial_zipcode}
 \alias{cimis_zipcode}
 \title{Query CIMIS Station Metadata}
 \usage{
 cimis_station(station)
 
-cimis_spatial_zipcode(zipcode)
-
-cimis_zipcode(zipcode)
+cimis_zipcode(zipcode, type = c("station", "spatial"))
 }
 \arguments{
 \item{station}{The station ID. If missing, metadata for all stations
 is returned.}
 
-\item{zipcode}{The (spatial) zip code. If missing, metadata for all
+\item{zipcode}{The zip code. If missing, metadata for all
 stations is returned.}
+
+\item{type}{The data type to retrieve: station records ("station")
+or spatial estimates ("spatial").}
 }
 \value{
 A \code{tibble} object.
@@ -29,6 +29,6 @@ Query CIMIS station metadata.
 if(is_key_set()) {
   cimis_station()
   cimis_zipcode()
-  cimis_spatial_zipcode()
+  cimis_zipcode(type = "spatial")
 }
 }

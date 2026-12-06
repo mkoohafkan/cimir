@@ -1,7 +1,7 @@
 ---
 title: "Quick Start"
 author: "Michael Koohafkan"
-date: "2026-12-05"
+date: "2026-12-06"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Quick Start}
@@ -114,8 +114,8 @@ cimis_station()
 
 To get metadata for a subset of stations, simply pass a vector of 
 station IDs. You can also query metadata for stations associated 
-with a particular zipcode (or spatial zipcode) 
-`cimis_zipcode()` and `cimis_spatial_zipcode()`:
+with a particular zipcode (or spatial zipcode) via
+`cimis_zipcode()`:
 
 
 ``` r
@@ -134,7 +134,7 @@ cimis_zipcode()
 #>  9         99 90409   1992-12-11  2050-05-08     TRUE    
 #> 10         99 90410   1992-12-11  2050-05-08     TRUE    
 #> # ℹ 1,516 more rows
-cimis_spatial_zipcode()
+cimis_zipcode(type = "spatial")
 #> # A tibble: 1,715 × 4
 #>    ZipCode ConnectDate DisconnectDate IsActive
 #>    <chr>   <date>      <date>         <lgl>   

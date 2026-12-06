@@ -57,12 +57,12 @@ cimis_station()
 
 To get metadata for a subset of stations, simply pass a vector of 
 station IDs. You can also query metadata for stations associated 
-with a particular zipcode (or spatial zipcode) 
-`cimis_zipcode()` and `cimis_spatial_zipcode()`:
+with a particular zipcode (or spatial zipcode) via
+`cimis_zipcode()`:
 
 ```{r}
 cimis_zipcode()
-cimis_spatial_zipcode()
+cimis_zipcode(type = "spatial")
 ```
 
 Once the stations or regions of interest are identified, 

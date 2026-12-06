@@ -10,7 +10,7 @@
 #' if(is_key_set()) {
 #'   cimis_station()
 #'   cimis_zipcode()
-#'   cimis_spatial_zipcode()
+#'   cimis_zipcode(type = "spatial")
 #' }
 #' @importFrom purrr map
 #' @importFrom dplyr as_tibble bind_rows
@@ -31,37 +31,28 @@ cimis_station = function(station) {
 
 #' @rdname cimis_station
 #'
-#' @param zipcode The (spatial) zip code. If missing, metadata for all
+#' @param zipcode The zip code. If missing, metadata for all
 #'   stations is returned.
+#' @inheritParams cimis_data_by_zipcode
 #'
 #' @importFrom purrr map
 #' @importFrom dplyr as_tibble bind_rows
 #' @export
-cimis_spatial_zipcode = function(zipcode) {
-  if (missing(zipcode)) {
-    url = build_url(base.url, all.zipcodes.spatial.part)
-  } else {
-    url = map(zipcode, function(z) {
-      build_url(base.url, info.zipcode.spatial.part,
-        params = list(zipCode = z))
-    })
-  }
-  result = map(url, basic_query)
-  bind_rows(map(result, parse_zipcode_record_set))
-}
+cimis_zipcode = function(zipcode, type = c("station", "spatial")) {
+  type = match.arg(type, c("station", "spatial"))
 
-
-#' @rdname cimis_station
-#'
-#' @importFrom purrr map
-#' @importFrom dplyr as_tibble
-#' @export
-cimis_zipcode = function(zipcode) {
   if (missing(zipcode)) {
-    url = build_url(base.url, all.zipcodes.station.part)
+    url = switch(type,
+      station = build_url(base.url, all.zipcodes.station.part),
+      spatial = build_url(base.url, all.zipcodes.spatial.part)
+    )
   } else {
+    info.zipcode.part = switch(type,
+      station = info.zipcode.station.part,
+      spatial = info.zipcode.spatial.part
+    )
     url = map(zipcode, function(z) {
-      build_url(base.url, info.zipcode.station.part,
+      build_url(base.url, info.zipcode.part,
         params = list(zipCode = z))
     })
   }
