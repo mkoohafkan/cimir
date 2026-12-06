@@ -1,3 +1,18 @@
+# cimir 0.6-0 (2026-12-04)
+
+This update addresses changes to the CIMIS REST API.
+
+- **(Breaking change)** Function `cimis_data()` is now internal. Use functions `cimis_data_by_station()`, `cimis_data_by_zipcode()`, `cimis_data_by_coordinates()`, and
+`cimis_data_by_address()` instead.
+- **(Breaking change)** Data field "Items" has been renamed to "DataItems" for consistency with API.
+- **(Breaking change)** Removed defunct functions.
+- Redesigned the JSON parsing logic for
+new API.
+- Removed `glue` and `tidyr` dependencies.
+- Updated available CIMIS data items. "CIMIS ETo" daily and hourly data items have
+  been removed from the CIMIS API (Use `day-asce-eto` or `hly-asce-eto` instead).
+- Added tests.
+
 # cimir 0.4-1 (2021-02-17)
 
 This patch provides better handling of queries
