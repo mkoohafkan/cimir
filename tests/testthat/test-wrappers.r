@@ -20,6 +20,78 @@ test_that("cimis_data_by_station returns tidy columns with expected types", {
 })
 
 
+test_that("cimis_station returns all station metadata by default", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_station()
+
+  expect_type(result$StationNbr, "character")
+})
+
+
+test_that("cimis_station accepts a single station number", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_station(246)
+
+  expect_s3_class(result, "tbl_df")
+  expect_type(result$StationNbr, "character")
+  expect_identical(result$StationNbr, "246")
+})
+
+
+test_that("cimis_station accepts a vector of station numbers", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_station(station = c(170, 246))
+
+  expect_s3_class(result, "tbl_df")
+  expect_type(result$StationNbr, "character")
+  expect_identical(result$StationNbr, c("170", "246"))
+})
+
+
+test_that("cimis_zipcode returns all station zipcode metadata by default", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_zipcode()
+
+  expect_s3_class(result, "tbl_df")
+  expect_type(result$ZipCode, "character")
+})
+
+
+test_that("cimis_zipcode accepts a vector of zipcodes", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_zipcode(zipcode = c(93624, 94503))
+
+  expect_type(result$ZipCode, "character")
+  expect_setequal(unique(result$ZipCode), c("93624", "94503"))
+})
+
+
+test_that("cimis_zipcode selects spatial metadata when requested", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_zipcode(type = "spatial")
+
+  expect_s3_class(result, "tbl_df")
+  expect_type(result$ZipCode, "character")
+})
+
+
+test_that("cimis_zipcode accepts a vector of spatial zipcodes", {
+  skip_if_offline(basename(base.url))
+
+  result = cimis_zipcode(zipcode = c(85328, 95938), type = "spatial")
+
+  expect_s3_class(result, "tbl_df")
+  expect_type(result$ZipCode, "character")
+  expect_setequal(unique(result$ZipCode), c("85328", "95938"))
+})
+
+
 test_that("mixed daily and hourly data has an Hour column", {
   skip_if_offline(basename(base.url))
 
