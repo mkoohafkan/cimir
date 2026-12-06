@@ -27,7 +27,6 @@ Imports:
     curl (>= 4.3),
     stringr (>= 1.4),
     dplyr (>= 0.8),
-    tidyr (>= 1.0),
     jsonlite (>= 1.6),
     purrr (>= 0.3),
     rlang (>= 0.4)
