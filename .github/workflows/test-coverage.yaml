@@ -43,7 +43,7 @@ jobs:
             append = TRUE
           )
           writeLines(md, "coverage.md")
-          shell: Rscript {0}
+        shell: Rscript {0}
 
       - name: Show coverage summary
         run: |
