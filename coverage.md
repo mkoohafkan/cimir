@@ -1,0 +1,10 @@
+| File | Coverage |
+| :--- | ---: |
+| Total | 88.66% |
+| R/authenticate.r | 55.56% |
+| R/package.r | 50.00% |
+| R/parsers.r | 100.00% |
+| R/query.r | 86.90% |
+| R/specs.r | 40.00% |
+| R/util.r | 96.67% |
+| R/wrappers.r | 100.00% |
