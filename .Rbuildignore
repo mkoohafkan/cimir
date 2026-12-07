@@ -24,3 +24,4 @@ vignettes/markdown.rmd
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^coverage$

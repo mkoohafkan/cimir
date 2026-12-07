@@ -249,3 +249,6 @@ ModelManifest.xml
 
 CRAN-RELEASE
 docs
+
+coverage/*
+!coverage/_check_coverage.r
