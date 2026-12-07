@@ -5,7 +5,7 @@
 [![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/mkoohafkan/cimir/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mkoohafkan/cimir/actions/workflows/R-CMD-check.yaml)
 [![CRAN_Download_Badge](https://cranlogs.r-pkg.org/badges/grand-total/cimir)](http://cran.r-project.org/package=cimir)
-[![Codecov test coverage](https://codecov.io/gh/mkoohafkan/cimir/graph/badge.svg)](https://app.codecov.io/gh/mkoohafkan/cimir)
+[![Codecov test coverage](https://raw.githubusercontent.com/mkoohafkan/cimir/refs/heads/gh-test-coverage/coverage.svg)](https://raw.githubusercontent.com/mkoohafkan/cimir/refs/heads/gh-test-coverage/coverage.md)
 <!-- badges: end -->
 
 This package provides an R interface to the 
