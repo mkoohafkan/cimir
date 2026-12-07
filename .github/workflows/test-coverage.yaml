@@ -77,7 +77,7 @@ jobs:
           (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
         run: |
           mkdir -p coverage-publish
-          cp coverage.svg cobertura.xml coverage.html coverage-publish/
+          cp coverage.svg cobertura.xml coverage.md coverage-publish/
 
       - name: Publish coverage files
         if: >-
