@@ -35,8 +35,15 @@ jobs:
 
           covr::to_cobertura(cov, filename = "cobertura.xml")
           covr::badge(cov, "coverage.svg")
-          covr::report(cov, file = "coverage.html", browse = FALSE)
-        shell: Rscript {0}
+          md <- covr::coverage_to_markdown(cov)
+          cat(
+            md,
+            file = Sys.getenv("GITHUB_STEP_SUMMARY"),
+            sep = "\n",
+            append = TRUE
+          )
+          writeLines(md, "coverage.md")
+          shell: Rscript {0}
 
       - name: Show coverage summary
         run: |
