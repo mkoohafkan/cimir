@@ -1,5 +1,3 @@
-
-
 test_that("cimis_to_datetime combines Date and Hour in CIMIS time", {
   data = tibble(
     Date = as.Date(c("2018-09-25", "2018-09-25", "2018-09-26")),
