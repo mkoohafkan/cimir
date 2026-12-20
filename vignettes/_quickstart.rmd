@@ -40,16 +40,16 @@ To set an AppKey for a single session, use `set_key()`:
 set_key("YOUR-APP-KEY-HERE")
 ```
 
-There are two types of CIMIS queries: station queries and data queries.
-Station queries return metadata on stations, while data queries return
-environmental monitoring data. For a list of possible data items, use 
-the function  `cimis_items()`:
+There are two types of CIMIS queries: station data queries and
+weather data queries. Station data queries return metadata on stations,
+while weather data queries return environmental monitoring data.
+For a list of possible weather data items, use the function `cimis_items()`:
 
 ```{r}
 cimis_items()
 ```
 
-To get a list of station IDs, use  `cimis_station()`:
+To get a list of station IDs, use `cimis_station()`:
 
 ```{r}
 cimis_station()
@@ -66,10 +66,25 @@ cimis_zipcode(type = "spatial")
 ```
 
 Once the stations or regions of interest are identified, 
-you can retrieve data using `cimis_data_by_station()`:
+you can retrieve weather data. Weather data can be retrieved from either
+the CIMIS Weather Station Network or the Spatial CIMIS System.
+The Weather Station Network supports all daily and hourly data items
+from more than 140 active stations throughout California.
+The Spatial CIMIS System provides daily statewide evapotranspiration
+(ETo) and Solar Radiation (Rs) data items at a 2-km resolution.
+
+To retrieve weather data by station, use the function `cimis_data_by_station()`.
 
 ```{r}
 cimis_data_by_station(station.number = 170, start.date = "2018-09-25", end.date = "2018-10-01")
+```
+
+You can also retrieve weather data for all stations within a zip code via the
+function `cimis_data_by_zipcode(type = "station")`.
+
+```{r, val = FALSE}
+cimis_data_by_zipcode(zipcode = 95401, start.date = "2018-09-25", end.date = "2018-10-01",
+  type = "station")
 ```
 
 The data are returned in tidy format, i.e. the `"Value"` column 
@@ -108,3 +123,27 @@ Note that quality control flag designations were changed in 1993. For more
 information, see the 
 [CIMIS Data Overview - Quality Control](https://cimis.water.ca.gov/Resources.aspx).
 web page.
+
+Spatial CIMIS System data can be retrieved by zip code, coordinates,
+or street address using the functions 
+`cimis_data_by_zipcode(type = "spatial")`,
+`cimis_data_by_coordinates()`, or `cimis_data_by_address()`.
+
+```{r, eval = FALSE}
+cimis_data_by_zipcode(zipcode = 95401, start.date = "2018-09-25", end.date = "2018-10-01",
+  type = "spatial")
+
+# supply a two-column matrix of coordinates (latitude, longitude)
+cimis_data_by_coordinates(coords = matrix(c(34.99, -118.34), ncol = 2),
+  start.date = "2010-01-01", end.date = "2010-01-05")
+
+# supply an address as an (optionally named) list or vector
+cimis_data_by_address(
+  address = c("State Capitol" = "1315 10th Street Sacramento, CA 95814"),
+  start.date = "2010-01-01",
+  end.date = "2010-01-05"
+)
+```
+
+Zip code requests are unique because both the Weather Station Network
+and the Spatial CIMIS Network may qualify to satisfy the request.
