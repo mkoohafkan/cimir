@@ -242,13 +242,8 @@ ModelManifest.xml
 .fake/
 
 .Rhistory
-/vignettes/compare.html
-/vignettes/compare_files/figure-html
 .Rproj.user
 *.Rproj
 
 CRAN-RELEASE
 docs
-
-coverage/*
-!coverage/_check_coverage.r

@@ -13,10 +13,7 @@ README.md
 .sln
 ^.*\.Rproj$
 ^\.Rproj\.user$
-vignettes/_quickstart.rmd
-vignettes/_helper_functions.rmd
-vignettes/markdown.rmd
-^_build_vignette.r$
+^vignettes/_.*\.(r|rmd)$
 ^dataitems.csv$
 ^dataflags.csv$
 ^_build_dataitems.r$
