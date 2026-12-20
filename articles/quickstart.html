@@ -85,10 +85,7 @@
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>Quick Start</h1>
-                        <h4 data-toc-skip class="author">Michael
-Koohafkan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-06</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/mkoohafkan/cimir/blob/master/vignettes/quickstart.Rmd" class="external-link"><code>vignettes/quickstart.Rmd</code></a></small>
       <div class="hidden name"><code>quickstart.Rmd</code></div>
@@ -113,10 +110,11 @@ environment variable <code>CIMIS_APPKEY</code>. To set an AppKey for a
 single session, use <code><a href="../reference/set_key.html">set_key()</a></code>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/set_key.html">set_key</a></span><span class="op">(</span><span class="st">"YOUR-APP-KEY-HERE"</span><span class="op">)</span></span></code></pre></div>
-<p>There are two types of CIMIS queries: station queries and data
-queries. Station queries return metadata on stations, while data queries
-return environmental monitoring data. For a list of possible data items,
-use the function <code><a href="../reference/cimis_items.html">cimis_items()</a></code>:</p>
+<p>There are two types of CIMIS queries: station data queries and
+weather data queries. Station data queries return metadata on stations,
+while weather data queries return environmental monitoring data. For a
+list of possible weather data items, use the function
+<code><a href="../reference/cimis_items.html">cimis_items()</a></code>:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_items.html">cimis_items</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                         Name        Data Item  Class Data Provider Support</span></span>
@@ -217,7 +215,14 @@ particular zipcode (or spatial zipcode) via
 <span><span class="co">#&gt; 10 89019   2003-02-20  2030-12-31     TRUE    </span></span>
 <span><span class="co">#&gt; # ℹ 1,705 more rows</span></span></code></pre></div>
 <p>Once the stations or regions of interest are identified, you can
-retrieve data using <code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>:</p>
+retrieve weather data. Weather data can be retrieved from either the
+CIMIS Weather Station Network or the Spatial CIMIS System. The Weather
+Station Network supports all daily and hourly data items from more than
+140 active stations throughout California. The Spatial CIMIS System
+provides daily statewide evapotranspiration (ETo) and Solar Radiation
+(Rs) data items at a 2-km resolution.</p>
+<p>To retrieve weather data by station, use the function
+<code><a href="../reference/cimis_data_by_station.html">cimis_data_by_station()</a></code>.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_station</a></span><span class="op">(</span>station.number <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 98 × 13</span></span>
@@ -234,6 +239,27 @@ retrieve data using <code><a href="../reference/cimis_data_by_station.html">cimi
 <span><span class="co">#&gt;  9 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DayRelH…</span></span>
 <span><span class="co">#&gt; 10 cimis stati… wate… 2018-09-25    268 170     english  94529, … daily DaySoil…</span></span>
 <span><span class="co">#&gt; # ℹ 88 more rows</span></span>
+<span><span class="co">#&gt; # ℹ 3 more variables: Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
+<p>You can also retrieve weather data for all stations within a zip code
+via the function
+<code>cimis_data_by_zipcode(type = "station")</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_zipcode</a></span><span class="op">(</span>zipcode <span class="op">=</span> <span class="fl">95401</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"station"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 196 × 13</span></span>
+<span><span class="co">#&gt;    Name  Type   Owner Date       Julian Station Standard ZipCodes Scope DataItem</span></span>
+<span><span class="co">#&gt;    &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt; &lt;date&gt;      &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt; &lt;chr&gt;   </span></span>
+<span><span class="co">#&gt;  1 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  2 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  3 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayAirT…</span></span>
+<span><span class="co">#&gt;  4 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayDewP…</span></span>
+<span><span class="co">#&gt;  5 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayAsce…</span></span>
+<span><span class="co">#&gt;  6 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayPrec…</span></span>
+<span><span class="co">#&gt;  7 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayRelH…</span></span>
+<span><span class="co">#&gt;  8 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayRelH…</span></span>
+<span><span class="co">#&gt;  9 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DayRelH…</span></span>
+<span><span class="co">#&gt; 10 cimis stati… wate… 2018-09-25    268 83      english  95409, … daily DaySoil…</span></span>
+<span><span class="co">#&gt; # ℹ 186 more rows</span></span>
 <span><span class="co">#&gt; # ℹ 3 more variables: Value &lt;dbl&gt;, Qc &lt;chr&gt;, Unit &lt;chr&gt;</span></span></code></pre></div>
 <p>The data are returned in tidy format, i.e. the <code>"Value"</code>
 column displays the recorded value for the data item specified in the
@@ -254,7 +280,7 @@ combine the columns <code>"Date"</code> and <code>"Hour"</code> to a
 single <code>"Datetime"</code> column. Note that when mixed daily and
 hourly data is present in the dataframe, the daily values are assumed to
 correspond to midnight (00:00).</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_to_datetime.html">cimis_to_datetime</a></span><span class="op">(</span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_station</a></span><span class="op">(</span>station.number <span class="op">=</span> <span class="fl">170</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>,</span>
 <span>  end.date <span class="op">=</span> <span class="st">"2018-09-27"</span>, items <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"hly-soil-tmp"</span>, <span class="st">"day-air-tmp-avg"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 75 × 13</span></span>
@@ -276,7 +302,7 @@ correspond to midnight (00:00).</p>
 <code>Qc</code> column that indicate potential issues with returned
 data. Descriptions of these flags can be retrieved
 <code><a href="../reference/cimis_flags.html">cimis_flags()</a></code>:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_flags.html">cimis_flags</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Flag       Class  Period</span></span>
 <span><span class="co">#&gt; 1     I      Severe Current</span></span>
@@ -313,6 +339,27 @@ data. Descriptions of these flags can be retrieved
 <p>Note that quality control flag designations were changed in 1993. For
 more information, see the <a href="https://cimis.water.ca.gov/Resources.aspx" class="external-link">CIMIS Data Overview -
 Quality Control</a>. web page.</p>
+<p>Spatial CIMIS System data can be retrieved by zip code, coordinates,
+or street address using the functions
+<code>cimis_data_by_zipcode(type = "spatial")</code>,
+<code><a href="../reference/cimis_data_by_station.html">cimis_data_by_coordinates()</a></code>, or
+<code><a href="../reference/cimis_data_by_station.html">cimis_data_by_address()</a></code>.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_zipcode</a></span><span class="op">(</span>zipcode <span class="op">=</span> <span class="fl">95401</span>, start.date <span class="op">=</span> <span class="st">"2018-09-25"</span>, end.date <span class="op">=</span> <span class="st">"2018-10-01"</span>,</span>
+<span>  type <span class="op">=</span> <span class="st">"spatial"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># supply a two-column matrix of coordinates (latitude, longitude)</span></span>
+<span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_coordinates</a></span><span class="op">(</span>coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">34.99</span>, <span class="op">-</span><span class="fl">118.34</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>,</span>
+<span>  start.date <span class="op">=</span> <span class="st">"2010-01-01"</span>, end.date <span class="op">=</span> <span class="st">"2010-01-05"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># supply an address as an (optionally named) list or vector</span></span>
+<span><span class="fu"><a href="../reference/cimis_data_by_station.html">cimis_data_by_address</a></span><span class="op">(</span></span>
+<span>  address <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"State Capitol"</span> <span class="op">=</span> <span class="st">"1315 10th Street Sacramento, CA 95814"</span><span class="op">)</span>,</span>
+<span>  start.date <span class="op">=</span> <span class="st">"2010-01-01"</span>,</span>
+<span>  end.date <span class="op">=</span> <span class="st">"2010-01-05"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Zip code requests are unique because both the Weather Station Network
+and the Spatial CIMIS Network may qualify to satisfy the request.</p>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
