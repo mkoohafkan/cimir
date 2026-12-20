@@ -1,55 +1,69 @@
-# cimir coverage - 89.88%
+# cimir coverage - 88.10%
 
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
-| [R/authenticate.r](#rauthenticater) | 9 | 5 | 55.56% |
-| [R/package.r](#rpackager) | 16 | 8 | 50.00% |
-| [R/query.r](#rqueryr) | 84 | 73 | 86.90% |
+| [R/authenticate.r](#rauthenticater) | 13 | 4 | 30.77% |
+| [R/package.r](#rpackager) | 14 | 8 | 57.14% |
+| [R/query.r](#rqueryr) | 87 | 74 | 85.06% |
 | [R/util.r](#rutilr) | 60 | 58 | 96.67% |
-| Total | 169 | 144 | 85.21% |
+| Total | 174 | 144 | 82.76% |
 
 ## R/authenticate.r
 
 | Line | Coverage | Source |
 | ---: | :--- | :--- |
-| 1 |  | *`#' Specify CIMIS API key`* |
-| 2 |  | *`#'`* |
-| 3 |  | *`#' Enter your CIMIS AppKey for web API data access.`* |
-| 4 |  | *`#'`* |
-| 5 |  | *`#' @param key A CIMIS AppKey.`* |
-| 6 |  | *`#'`* |
-| 7 |  | *`#' @examples`* |
-| 8 |  | *`#' \dontrun{`* |
-| 9 |  | *`#' set_key("YOUR-APP-KEY")`* |
-| 10 |  | *`#' is_key_set()`* |
-| 11 |  | *`#' remove_key()`* |
-| 12 |  | *`#' }`* |
-| 13 |  | *`#'`* |
-| 14 |  | *`#' @export`* |
-| 15 |  | `set_key = function(key = NULL) {` |
-| 16 | 2x | `if (is.null(key) \|\| !nzchar(key)) {` |
-| **17** | **!** | **`stop("argument \"key\" is NULL or empty string")`** |
-| 18 |  | `}` |
-| 19 | 2x | `assign("appkey", key, envir = authenv)` |
-| 20 | 2x | `assign("is_key_set", TRUE, envir = authenv)` |
-| 21 | 2x | `invisible(TRUE)` |
-| 22 |  | `}` |
-| 23 |  |  |
-| 24 |  | *`#' @rdname set_key`* |
-| 25 |  | *`#'`* |
-| 26 |  | *`#' @export`* |
-| 27 |  | `remove_key = function() {` |
-| **28** | **!** | **`assign("appkey", character(0), envir = authenv)`** |
-| **29** | **!** | **`assign("is_key_set", FALSE, envir = authenv)`** |
-| **30** | **!** | **`invisible(TRUE)`** |
-| 31 |  | `}` |
-| 32 |  |  |
-| 33 |  | *`#' @rdname set_key`* |
-| 34 |  | *`#'`* |
-| 35 |  | *`#' @export`* |
-| 36 |  | `is_key_set = function() {` |
-| 37 | 19x | `get("is_key_set", envir = authenv)` |
-| 38 |  | `}` |
+| 1 |  | `.key_store <- function() {` |
+| **2** | **!** | **`.appkey <- NULL`** |
+| 3 |  |  |
+| **4** | **!** | **`list(`** |
+| **5** | **!** | **`get = function() .appkey,`** |
+| **6** | **!** | **`set = function(value) .appkey <<- value`** |
+| 7 |  | `)` |
+| 8 |  | `}` |
+| 9 |  | `.store <- .key_store()` |
+| 10 |  |  |
+| **11** | **!** | **`set_last_plot <- function(value) .store$set(value)`** |
+| 12 |  |  |
+| 13 |  |  |
+| **14** | **!** | **`last_plot <- function() .store$get()`** |
+| 15 |  |  |
+| 16 |  |  |
+| 17 |  | *`#' Specify CIMIS API key`* |
+| 18 |  | *`#'`* |
+| 19 |  | *`#' Enter your CIMIS AppKey for web API data access.`* |
+| 20 |  | *`#'`* |
+| 21 |  | *`#' @param key A CIMIS AppKey.`* |
+| 22 |  | *`#'`* |
+| 23 |  | *`#' @examples`* |
+| 24 |  | *`#' \dontrun{`* |
+| 25 |  | *`#' set_key("YOUR-APP-KEY")`* |
+| 26 |  | *`#' is_key_set()`* |
+| 27 |  | *`#' remove_key()`* |
+| 28 |  | *`#' }`* |
+| 29 |  | *`#'`* |
+| 30 |  | *`#' @export`* |
+| 31 |  | `set_key = function(key = NULL) {` |
+| 32 | 2x | `if (is.null(key) \|\| !nzchar(key)) {` |
+| **33** | **!** | **`stop("argument \"key\" is NULL or empty string")`** |
+| 34 |  | `}` |
+| 35 | 2x | `.store$set(key)` |
+| 36 | 2x | `invisible(TRUE)` |
+| 37 |  | `}` |
+| 38 |  |  |
+| 39 |  | *`#' @rdname set_key`* |
+| 40 |  | *`#'`* |
+| 41 |  | *`#' @export`* |
+| 42 |  | `remove_key = function() {` |
+| **43** | **!** | **`.store$set(NULL)`** |
+| **44** | **!** | **`invisible(TRUE)`** |
+| 45 |  | `}` |
+| 46 |  |  |
+| 47 |  | *`#' @rdname set_key`* |
+| 48 |  | *`#'`* |
+| 49 |  | *`#' @export`* |
+| 50 |  | `is_key_set = function() {` |
+| 51 | 38x | `!is.null(.store$get())` |
+| 52 |  | `}` |
 
 ## R/package.r
 
@@ -89,36 +103,30 @@
 | 32 |  | `NULL` |
 | 33 |  |  |
 | 34 |  |  |
-| 35 |  | `.onLoad = function(libname, pkgname) {` |
-| 36 |  | *`# set up environment for authentication storage`* |
-| **37** | **!** | **`authenv = new.env(parent = getNamespace(pkgname))`** |
-| **38** | **!** | **`assign("authenv", authenv, envir = getNamespace(pkgname))`** |
-| 39 |  | `}` |
-| 40 |  |  |
-| 41 |  | `.onAttach = function(libname, pkgname) {` |
-| 42 |  | *`# check for existing AppKey`* |
-| 43 | 2x | `if (!is.null(options()[["cimir.appkey"]]) &&` |
-| 44 | 2x | `nchar(options()[["cimir.appkey"]]) > 0L) {` |
-| **45** | **!** | **`set_key(options()[["cimir.appkey"]])`** |
-| **46** | **!** | **`packageStartupMessage("Using existing App Key from ",`** |
-| **47** | **!** | **`'option "cimir.appkey".')`** |
-| 48 | 2x | `} else if (nchar(Sys.getenv("CIMIS_APPKEY")) > 0L) {` |
-| 49 | 2x | `set_key(Sys.getenv("CIMIS_APPKEY"))` |
-| 50 | 2x | `packageStartupMessage("Using existing App Key from ",` |
-| 51 | 2x | `'"CIMIS_APPKEY" environment variable.')` |
-| 52 |  | `} else {` |
-| **53** | **!** | **`remove_key()`** |
-| **54** | **!** | **`packageStartupMessage('Set your CIMIS App Key with "set_key()".')`** |
-| 55 |  | `}` |
-| 56 | 2x | `if (is.null(options()[["cimir.timeout"]])) {` |
-| 57 | 2x | `options(cimir.timeout = 30)` |
+| 35 |  | `.onAttach = function(libname, pkgname) {` |
+| 36 |  | *`# check for existing AppKey`* |
+| 37 | 2x | `if (!is.null(options()[["cimir.appkey"]]) &&` |
+| 38 | 2x | `nchar(options()[["cimir.appkey"]]) > 0L) {` |
+| **39** | **!** | **`set_key(options()[["cimir.appkey"]])`** |
+| **40** | **!** | **`packageStartupMessage("Using existing App Key from ",`** |
+| **41** | **!** | **`'option "cimir.appkey".')`** |
+| 42 | 2x | `} else if (nchar(Sys.getenv("CIMIS_APPKEY")) > 0L) {` |
+| 43 | 2x | `set_key(Sys.getenv("CIMIS_APPKEY"))` |
+| 44 | 2x | `packageStartupMessage("Using existing App Key from ",` |
+| 45 | 2x | `'"CIMIS_APPKEY" environment variable.')` |
+| 46 |  | `} else {` |
+| **47** | **!** | **`remove_key()`** |
+| **48** | **!** | **`packageStartupMessage('Set your CIMIS App Key with "set_key()".')`** |
+| 49 |  | `}` |
+| 50 | 2x | `if (is.null(options()[["cimir.timeout"]])) {` |
+| 51 | 2x | `options(cimir.timeout = 30)` |
+| 52 |  | `}` |
+| 53 |  | `}` |
+| 54 |  |  |
+| 55 |  | `.onDetach = function(libname) {` |
+| 56 |  | *`#delete authentication information`* |
+| **57** | **!** | **`remove_key()`** |
 | 58 |  | `}` |
-| 59 |  | `}` |
-| 60 |  |  |
-| 61 |  | `.onDetach = function(libname) {` |
-| 62 |  | *`#delete authentication information`* |
-| **63** | **!** | **`remove_key()`** |
-| 64 |  | `}` |
 
 ## R/query.r
 
@@ -306,33 +314,36 @@
 | 180 |  | `cimir_handle = function() {` |
 | 181 | 19x | `h = new_handle()` |
 | 182 | 19x | `handle_setopt(h, connecttimeout = getOption("cimir.timeout"))` |
-| 183 | 19x | `handle_setheaders(h,` |
-| 184 | 19x | `Accept = "application/json",` |
-| 185 | 19x | `"Ocp-Apim-Subscription-Key" = authenv$appkey` |
-| 186 |  | `)` |
-| 187 | 19x | `h` |
-| 188 |  | `}` |
-| 189 |  |  |
-| 190 |  |  |
-| 191 |  | *`#' Build URL`* |
-| 192 |  | *`#'`* |
-| 193 |  | *`#' Build a URL from parts and parameters.`* |
-| 194 |  | *`#'`* |
-| 195 |  | *`#' @param ... URL parts.`* |
-| 196 |  | *`#' @param params A named list of parameters.`* |
-| 197 |  | *`#' @importFrom curl new_handle handle_setopt handle_setheaders`* |
-| 198 |  | *`#' @keywords internal`* |
-| 199 |  | `build_url = function(..., params = NULL) {` |
-| 200 | 20x | `url = file.path(..., fsep = "/")` |
-| 201 |  |  |
-| 202 | 20x | `if (!is.null(params)) {` |
-| 203 | 16x | `param.string = paste(names(params), unname(params),` |
-| 204 | 16x | `sep = "=", collapse = "&")` |
-| 205 | 16x | `paste(url, param.string, sep = "?")` |
-| 206 |  | `} else {` |
-| 207 | 4x | `url` |
-| 208 |  | `}` |
-| 209 |  | `}` |
+| 183 | 19x | `if (!is_key_set())` |
+| **184** | **!** | **`stop("No API key available. Specify key with \"set_key()\".",`** |
+| **185** | **!** | **`call. = FALSE)`** |
+| 186 | 19x | `handle_setheaders(h,` |
+| 187 | 19x | `Accept = "application/json",` |
+| 188 | 19x | `"Ocp-Apim-Subscription-Key" = .store$get()` |
+| 189 |  | `)` |
+| 190 | 19x | `h` |
+| 191 |  | `}` |
+| 192 |  |  |
+| 193 |  |  |
+| 194 |  | *`#' Build URL`* |
+| 195 |  | *`#'`* |
+| 196 |  | *`#' Build a URL from parts and parameters.`* |
+| 197 |  | *`#'`* |
+| 198 |  | *`#' @param ... URL parts.`* |
+| 199 |  | *`#' @param params A named list of parameters.`* |
+| 200 |  | *`#' @importFrom curl new_handle handle_setopt handle_setheaders`* |
+| 201 |  | *`#' @keywords internal`* |
+| 202 |  | `build_url = function(..., params = NULL) {` |
+| 203 | 20x | `url = file.path(..., fsep = "/")` |
+| 204 |  |  |
+| 205 | 20x | `if (!is.null(params)) {` |
+| 206 | 16x | `param.string = paste(names(params), unname(params),` |
+| 207 | 16x | `sep = "=", collapse = "&")` |
+| 208 | 16x | `paste(url, param.string, sep = "?")` |
+| 209 |  | `} else {` |
+| 210 | 4x | `url` |
+| 211 |  | `}` |
+| 212 |  | `}` |
 
 ## R/util.r
 

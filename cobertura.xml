@@ -1,96 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE coverage SYSTEM "https://raw.githubusercontent.com/cobertura/cobertura/master/cobertura/src/site/htdocs/xml/coverage-04.dtd">
-<coverage line-rate="0.898785425101215" branch-rate="0" lines-covered="222" lines-valid="247" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-20 05:57:34.810494">
+<coverage line-rate="0.880952380952381" branch-rate="0" lines-covered="222" lines-valid="252" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-20 06:32:22.29498">
   <sources>
     <source>/home/runner/work/cimir/cimir</source>
   </sources>
   <packages>
-    <package name="cimir" line-rate="0.898785425101215" branch-rate="0" complexity="0">
+    <package name="cimir" line-rate="0.880952380952381" branch-rate="0" complexity="0">
       <classes>
-        <class name="authenticate.r" filename="R/authenticate.r" line-rate="0.555555555555556" branch-rate="0" complexity="0">
+        <class name="authenticate.r" filename="R/authenticate.r" line-rate="0.307692307692308" branch-rate="0" complexity="0">
           <methods>
-            <method name="set_key" signature="" line-rate="0.8" branch-rate="0" complexity="0">
+            <method name=".key_store" signature="" line-rate="0" branch-rate="0" complexity="0">
               <lines>
-                <line number="16" hits="2" branch="false"/>
-                <line number="17" hits="0" branch="false"/>
-                <line number="19" hits="2" branch="false"/>
-                <line number="20" hits="2" branch="false"/>
-                <line number="21" hits="2" branch="false"/>
+                <line number="2" hits="0" branch="false"/>
+                <line number="4" hits="0" branch="false"/>
+                <line number="5" hits="0" branch="false"/>
+                <line number="6" hits="0" branch="false"/>
+              </lines>
+            </method>
+            <method name="set_last_plot" signature="" line-rate="0" branch-rate="0" complexity="0">
+              <lines>
+                <line number="11" hits="0" branch="false"/>
+              </lines>
+            </method>
+            <method name="last_plot" signature="" line-rate="0" branch-rate="0" complexity="0">
+              <lines>
+                <line number="14" hits="0" branch="false"/>
+              </lines>
+            </method>
+            <method name="set_key" signature="" line-rate="0.75" branch-rate="0" complexity="0">
+              <lines>
+                <line number="32" hits="2" branch="false"/>
+                <line number="33" hits="0" branch="false"/>
+                <line number="35" hits="2" branch="false"/>
+                <line number="36" hits="2" branch="false"/>
               </lines>
             </method>
             <method name="remove_key" signature="" line-rate="0" branch-rate="0" complexity="0">
               <lines>
-                <line number="28" hits="0" branch="false"/>
-                <line number="29" hits="0" branch="false"/>
-                <line number="30" hits="0" branch="false"/>
+                <line number="43" hits="0" branch="false"/>
+                <line number="44" hits="0" branch="false"/>
               </lines>
             </method>
             <method name="is_key_set" signature="" line-rate="1" branch-rate="0" complexity="0">
               <lines>
-                <line number="37" hits="19" branch="false"/>
+                <line number="51" hits="38" branch="false"/>
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="16" hits="2" branch="false"/>
-            <line number="17" hits="0" branch="false"/>
-            <line number="19" hits="2" branch="false"/>
-            <line number="20" hits="2" branch="false"/>
-            <line number="21" hits="2" branch="false"/>
-            <line number="28" hits="0" branch="false"/>
-            <line number="29" hits="0" branch="false"/>
-            <line number="30" hits="0" branch="false"/>
-            <line number="37" hits="19" branch="false"/>
+            <line number="2" hits="0" branch="false"/>
+            <line number="4" hits="0" branch="false"/>
+            <line number="5" hits="0" branch="false"/>
+            <line number="6" hits="0" branch="false"/>
+            <line number="11" hits="0" branch="false"/>
+            <line number="14" hits="0" branch="false"/>
+            <line number="32" hits="2" branch="false"/>
+            <line number="33" hits="0" branch="false"/>
+            <line number="35" hits="2" branch="false"/>
+            <line number="36" hits="2" branch="false"/>
+            <line number="43" hits="0" branch="false"/>
+            <line number="44" hits="0" branch="false"/>
+            <line number="51" hits="38" branch="false"/>
           </lines>
         </class>
-        <class name="package.r" filename="R/package.r" line-rate="0.5" branch-rate="0" complexity="0">
+        <class name="package.r" filename="R/package.r" line-rate="0.571428571428571" branch-rate="0" complexity="0">
           <methods>
-            <method name=".onLoad" signature="" line-rate="0" branch-rate="0" complexity="0">
-              <lines>
-                <line number="37" hits="0" branch="false"/>
-                <line number="38" hits="0" branch="false"/>
-              </lines>
-            </method>
             <method name=".onAttach" signature="" line-rate="0.615384615384615" branch-rate="0" complexity="0">
               <lines>
+                <line number="37" hits="2" branch="false"/>
+                <line number="38" hits="2" branch="false"/>
+                <line number="39" hits="0" branch="false"/>
+                <line number="40" hits="0" branch="false"/>
+                <line number="41" hits="0" branch="false"/>
+                <line number="42" hits="2" branch="false"/>
                 <line number="43" hits="2" branch="false"/>
                 <line number="44" hits="2" branch="false"/>
-                <line number="45" hits="0" branch="false"/>
-                <line number="46" hits="0" branch="false"/>
+                <line number="45" hits="2" branch="false"/>
                 <line number="47" hits="0" branch="false"/>
-                <line number="48" hits="2" branch="false"/>
-                <line number="49" hits="2" branch="false"/>
+                <line number="48" hits="0" branch="false"/>
                 <line number="50" hits="2" branch="false"/>
                 <line number="51" hits="2" branch="false"/>
-                <line number="53" hits="0" branch="false"/>
-                <line number="54" hits="0" branch="false"/>
-                <line number="56" hits="2" branch="false"/>
-                <line number="57" hits="2" branch="false"/>
               </lines>
             </method>
             <method name=".onDetach" signature="" line-rate="0" branch-rate="0" complexity="0">
               <lines>
-                <line number="63" hits="0" branch="false"/>
+                <line number="57" hits="0" branch="false"/>
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="37" hits="0" branch="false"/>
-            <line number="38" hits="0" branch="false"/>
+            <line number="37" hits="2" branch="false"/>
+            <line number="38" hits="2" branch="false"/>
+            <line number="39" hits="0" branch="false"/>
+            <line number="40" hits="0" branch="false"/>
+            <line number="41" hits="0" branch="false"/>
+            <line number="42" hits="2" branch="false"/>
             <line number="43" hits="2" branch="false"/>
             <line number="44" hits="2" branch="false"/>
-            <line number="45" hits="0" branch="false"/>
-            <line number="46" hits="0" branch="false"/>
+            <line number="45" hits="2" branch="false"/>
             <line number="47" hits="0" branch="false"/>
-            <line number="48" hits="2" branch="false"/>
-            <line number="49" hits="2" branch="false"/>
+            <line number="48" hits="0" branch="false"/>
             <line number="50" hits="2" branch="false"/>
             <line number="51" hits="2" branch="false"/>
-            <line number="53" hits="0" branch="false"/>
-            <line number="54" hits="0" branch="false"/>
-            <line number="56" hits="2" branch="false"/>
-            <line number="57" hits="2" branch="false"/>
-            <line number="63" hits="0" branch="false"/>
+            <line number="57" hits="0" branch="false"/>
           </lines>
         </class>
         <class name="parsers.r" filename="R/parsers.r" line-rate="1" branch-rate="0" complexity="0">
@@ -185,7 +197,7 @@
             <line number="130" hits="8" branch="false"/>
           </lines>
         </class>
-        <class name="query.r" filename="R/query.r" line-rate="0.869047619047619" branch-rate="0" complexity="0">
+        <class name="query.r" filename="R/query.r" line-rate="0.850574712643678" branch-rate="0" complexity="0">
           <methods>
             <method name="cimis_data" signature="" line-rate="0.981132075471698" branch-rate="0" complexity="0">
               <lines>
@@ -267,24 +279,27 @@
                 <line number="169" hits="19" branch="false"/>
               </lines>
             </method>
-            <method name="cimir_handle" signature="" line-rate="1" branch-rate="0" complexity="0">
+            <method name="cimir_handle" signature="" line-rate="0.777777777777778" branch-rate="0" complexity="0">
               <lines>
                 <line number="181" hits="19" branch="false"/>
                 <line number="182" hits="19" branch="false"/>
                 <line number="183" hits="19" branch="false"/>
-                <line number="184" hits="19" branch="false"/>
-                <line number="185" hits="19" branch="false"/>
+                <line number="184" hits="0" branch="false"/>
+                <line number="185" hits="0" branch="false"/>
+                <line number="186" hits="19" branch="false"/>
                 <line number="187" hits="19" branch="false"/>
+                <line number="188" hits="19" branch="false"/>
+                <line number="190" hits="19" branch="false"/>
               </lines>
             </method>
             <method name="build_url" signature="" line-rate="1" branch-rate="0" complexity="0">
               <lines>
-                <line number="200" hits="20" branch="false"/>
-                <line number="202" hits="20" branch="false"/>
-                <line number="203" hits="16" branch="false"/>
-                <line number="204" hits="16" branch="false"/>
-                <line number="205" hits="16" branch="false"/>
-                <line number="207" hits="4" branch="false"/>
+                <line number="203" hits="20" branch="false"/>
+                <line number="205" hits="20" branch="false"/>
+                <line number="206" hits="16" branch="false"/>
+                <line number="207" hits="16" branch="false"/>
+                <line number="208" hits="16" branch="false"/>
+                <line number="210" hits="4" branch="false"/>
               </lines>
             </method>
           </methods>
@@ -364,15 +379,18 @@
             <line number="181" hits="19" branch="false"/>
             <line number="182" hits="19" branch="false"/>
             <line number="183" hits="19" branch="false"/>
-            <line number="184" hits="19" branch="false"/>
-            <line number="185" hits="19" branch="false"/>
+            <line number="184" hits="0" branch="false"/>
+            <line number="185" hits="0" branch="false"/>
+            <line number="186" hits="19" branch="false"/>
             <line number="187" hits="19" branch="false"/>
-            <line number="200" hits="20" branch="false"/>
-            <line number="202" hits="20" branch="false"/>
-            <line number="203" hits="16" branch="false"/>
-            <line number="204" hits="16" branch="false"/>
-            <line number="205" hits="16" branch="false"/>
-            <line number="207" hits="4" branch="false"/>
+            <line number="188" hits="19" branch="false"/>
+            <line number="190" hits="19" branch="false"/>
+            <line number="203" hits="20" branch="false"/>
+            <line number="205" hits="20" branch="false"/>
+            <line number="206" hits="16" branch="false"/>
+            <line number="207" hits="16" branch="false"/>
+            <line number="208" hits="16" branch="false"/>
+            <line number="210" hits="4" branch="false"/>
           </lines>
         </class>
         <class name="specs.r" filename="R/specs.r" line-rate="1" branch-rate="0" complexity="0">
