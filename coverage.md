@@ -4,9 +4,12 @@
 | --- | ---: | ---: | ---: |
 | [R/authenticate.r](#rauthenticater) | 11 | 4 | 36.36% |
 | [R/package.r](#rpackager) | 14 | 8 | 57.14% |
+| [R/parsers.r](#rparsersr) | 31 | 31 | 100.00% |
 | [R/query.r](#rqueryr) | 87 | 74 | 85.06% |
+| [R/specs.r](#rspecsr) | 5 | 5 | 100.00% |
 | [R/util.r](#rutilr) | 60 | 58 | 96.67% |
-| Total | 172 | 144 | 83.72% |
+| [R/wrappers.r](#rwrappersr) | 42 | 42 | 100.00% |
+| Total | 250 | 222 | 88.80% |
 
 ## R/authenticate.r
 
@@ -122,6 +125,12 @@
 | 56 |  | *`#delete authentication information`* |
 | **57** | **!** | **`remove_key()`** |
 | 58 |  | `}` |
+
+## R/parsers.r
+
+
+No missed lines.
+
 
 ## R/query.r
 
@@ -339,6 +348,12 @@
 | 210 | 4x | `url` |
 | 211 |  | `}` |
 | 212 |  | `}` |
+
+## R/specs.r
+
+
+No missed lines.
+
 
 ## R/util.r
 
@@ -583,3 +598,9 @@
 | 237 | 3x | `Latitude = "HmsLatitude", Longitude = "HmsLongitude"` |
 | 238 |  | `)` |
 | 239 |  | `}` |
+
+## R/wrappers.r
+
+
+No missed lines.
+
