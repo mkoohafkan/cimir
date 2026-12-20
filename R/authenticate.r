@@ -1,3 +1,19 @@
+.key_store <- function() {
+  .appkey <- NULL
+
+  list(
+    get = function() .appkey,
+    set = function(value) .appkey <<- value
+  )
+}
+.store <- .key_store()
+
+set_last_plot <- function(value) .store$set(value)
+
+
+last_plot <- function() .store$get()
+
+
 #' Specify CIMIS API key
 #'
 #' Enter your CIMIS AppKey for web API data access.
@@ -16,8 +32,7 @@ set_key = function(key = NULL) {
   if (is.null(key) || !nzchar(key)) {
     stop("argument \"key\" is NULL or empty string")
   }
-  assign("appkey", key, envir = authenv)
-  assign("is_key_set", TRUE, envir = authenv)
+  .store$set(key)
   invisible(TRUE)
 }
 
@@ -25,8 +40,7 @@ set_key = function(key = NULL) {
 #'
 #' @export
 remove_key = function() {
-  assign("appkey", character(0), envir = authenv)
-  assign("is_key_set", FALSE, envir = authenv)
+  .store$set(NULL)
   invisible(TRUE)
 }
 
@@ -34,5 +48,5 @@ remove_key = function() {
 #'
 #' @export
 is_key_set = function() {
-  get("is_key_set", envir = authenv)
+  !is.null(.store$get())
 }

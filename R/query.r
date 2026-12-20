@@ -180,9 +180,12 @@ basic_query = function(url) {
 cimir_handle = function() {
   h = new_handle()
   handle_setopt(h, connecttimeout = getOption("cimir.timeout"))
+  if (!is_key_set())
+    stop("No API key available. Specify key with \"set_key()\".",
+      call. = FALSE)
   handle_setheaders(h,
     Accept = "application/json",
-    "Ocp-Apim-Subscription-Key" = authenv$appkey
+    "Ocp-Apim-Subscription-Key" = .store$get()
   )
   h
 }

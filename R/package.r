@@ -32,12 +32,6 @@
 NULL
 
 
-.onLoad = function(libname, pkgname) {
-  # set up environment for authentication storage
-  authenv = new.env(parent = getNamespace(pkgname))
-  assign("authenv", authenv, envir = getNamespace(pkgname))
-}
-
 .onAttach = function(libname, pkgname) {
   # check for existing AppKey
   if (!is.null(options()[["cimir.appkey"]]) &&
