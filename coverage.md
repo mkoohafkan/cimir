@@ -1,12 +1,12 @@
-# cimir coverage - 88.10%
+# cimir coverage - 88.80%
 
 | File | Lines | Covered | Coverage |
 | --- | ---: | ---: | ---: |
-| [R/authenticate.r](#rauthenticater) | 13 | 4 | 30.77% |
+| [R/authenticate.r](#rauthenticater) | 11 | 4 | 36.36% |
 | [R/package.r](#rpackager) | 14 | 8 | 57.14% |
 | [R/query.r](#rqueryr) | 87 | 74 | 85.06% |
 | [R/util.r](#rutilr) | 60 | 58 | 96.67% |
-| Total | 174 | 144 | 82.76% |
+| Total | 172 | 144 | 83.72% |
 
 ## R/authenticate.r
 
@@ -22,48 +22,43 @@
 | 8 |  | `}` |
 | 9 |  | `.store <- .key_store()` |
 | 10 |  |  |
-| **11** | **!** | **`set_last_plot <- function(value) .store$set(value)`** |
-| 12 |  |  |
-| 13 |  |  |
-| **14** | **!** | **`last_plot <- function() .store$get()`** |
-| 15 |  |  |
-| 16 |  |  |
-| 17 |  | *`#' Specify CIMIS API key`* |
-| 18 |  | *`#'`* |
-| 19 |  | *`#' Enter your CIMIS AppKey for web API data access.`* |
-| 20 |  | *`#'`* |
-| 21 |  | *`#' @param key A CIMIS AppKey.`* |
-| 22 |  | *`#'`* |
-| 23 |  | *`#' @examples`* |
-| 24 |  | *`#' \dontrun{`* |
-| 25 |  | *`#' set_key("YOUR-APP-KEY")`* |
-| 26 |  | *`#' is_key_set()`* |
-| 27 |  | *`#' remove_key()`* |
-| 28 |  | *`#' }`* |
-| 29 |  | *`#'`* |
-| 30 |  | *`#' @export`* |
-| 31 |  | `set_key = function(key = NULL) {` |
-| 32 | 2x | `if (is.null(key) \|\| !nzchar(key)) {` |
-| **33** | **!** | **`stop("argument \"key\" is NULL or empty string")`** |
-| 34 |  | `}` |
-| 35 | 2x | `.store$set(key)` |
-| 36 | 2x | `invisible(TRUE)` |
-| 37 |  | `}` |
-| 38 |  |  |
-| 39 |  | *`#' @rdname set_key`* |
-| 40 |  | *`#'`* |
-| 41 |  | *`#' @export`* |
-| 42 |  | `remove_key = function() {` |
-| **43** | **!** | **`.store$set(NULL)`** |
-| **44** | **!** | **`invisible(TRUE)`** |
-| 45 |  | `}` |
-| 46 |  |  |
-| 47 |  | *`#' @rdname set_key`* |
-| 48 |  | *`#'`* |
-| 49 |  | *`#' @export`* |
-| 50 |  | `is_key_set = function() {` |
-| 51 | 38x | `!is.null(.store$get())` |
-| 52 |  | `}` |
+| 11 |  |  |
+| 12 |  | *`#' Specify CIMIS API key`* |
+| 13 |  | *`#'`* |
+| 14 |  | *`#' Enter your CIMIS AppKey for web API data access.`* |
+| 15 |  | *`#'`* |
+| 16 |  | *`#' @param key A CIMIS AppKey.`* |
+| 17 |  | *`#'`* |
+| 18 |  | *`#' @examples`* |
+| 19 |  | *`#' \dontrun{`* |
+| 20 |  | *`#' set_key("YOUR-APP-KEY")`* |
+| 21 |  | *`#' is_key_set()`* |
+| 22 |  | *`#' remove_key()`* |
+| 23 |  | *`#' }`* |
+| 24 |  | *`#'`* |
+| 25 |  | *`#' @export`* |
+| 26 |  | `set_key = function(key = NULL) {` |
+| 27 | 2x | `if (is.null(key) \|\| !nzchar(key)) {` |
+| **28** | **!** | **`stop("argument \"key\" is NULL or empty string")`** |
+| 29 |  | `}` |
+| 30 | 2x | `.store$set(key)` |
+| 31 | 2x | `invisible(TRUE)` |
+| 32 |  | `}` |
+| 33 |  |  |
+| 34 |  | *`#' @rdname set_key`* |
+| 35 |  | *`#'`* |
+| 36 |  | *`#' @export`* |
+| 37 |  | `remove_key = function() {` |
+| **38** | **!** | **`.store$set(NULL)`** |
+| **39** | **!** | **`invisible(TRUE)`** |
+| 40 |  | `}` |
+| 41 |  |  |
+| 42 |  | *`#' @rdname set_key`* |
+| 43 |  | *`#'`* |
+| 44 |  | *`#' @export`* |
+| 45 |  | `is_key_set = function() {` |
+| 46 | 38x | `!is.null(.store$get())` |
+| 47 |  | `}` |
 
 ## R/package.r
 
