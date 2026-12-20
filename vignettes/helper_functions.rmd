@@ -1,7 +1,5 @@
 ---
 title: "Helper Functions"
-author: "Michael Koohafkan"
-date: "2026-12-05"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Helper Functions}
