@@ -8,11 +8,6 @@
 }
 .store <- .key_store()
 
-set_last_plot <- function(value) .store$set(value)
-
-
-last_plot <- function() .store$get()
-
 
 #' Specify CIMIS API key
 #'
