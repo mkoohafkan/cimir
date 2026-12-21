@@ -6,13 +6,13 @@ This update addresses changes to the CIMIS REST API.
 
 - **(Breaking change)** Function
   [`cimis_data()`](https://hydroecology.net/cimir/reference/cimis_data.md)
-  is now internal. Use functions
+  has been replaced by functions
   [`cimis_data_by_station()`](https://hydroecology.net/cimir/reference/cimis_data_by_station.md),
   [`cimis_data_by_zipcode()`](https://hydroecology.net/cimir/reference/cimis_data_by_station.md),
   [`cimis_data_by_coordinates()`](https://hydroecology.net/cimir/reference/cimis_data_by_station.md),
   and
   [`cimis_data_by_address()`](https://hydroecology.net/cimir/reference/cimis_data_by_station.md)
-  instead.
+  to match the REST API design.
 - **(Breaking change)** Data field “Items” has been renamed to
   “DataItems” for consistency with API.
 - **(Breaking change)** Removed defunct functions.
