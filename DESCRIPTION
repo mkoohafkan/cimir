@@ -17,7 +17,7 @@ Authors@R: c(
 Description: Connect to the California Irrigation Management 
     Information System (CIMIS) Web API. See the CIMIS main page 
     <https://cimis.water.ca.gov> and web API documentation
-    <https://et.water.ca.gov> for more information.
+    <https://cimis.water.ca.gov/web-api/overview> for more information.
 License: GPL (>= 3)
 URL: https://github.com/mkoohafkan/cimir
 BugReports: https://github.com/mkoohafkan/cimir/issues
