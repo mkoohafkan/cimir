@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE coverage SYSTEM "https://raw.githubusercontent.com/cobertura/cobertura/master/cobertura/src/site/htdocs/xml/coverage-04.dtd">
-<coverage line-rate="0.888" branch-rate="0" lines-covered="222" lines-valid="250" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-21 00:45:57.498608">
+<coverage line-rate="0.888" branch-rate="0" lines-covered="222" lines-valid="250" branches-covered="0" branches-valid="0" complexity="0" version="4.1.0" timestamp="2026-12-24 05:58:03.189168">
   <sources>
     <source>/home/runner/work/cimir/cimir</source>
   </sources>
@@ -97,8 +97,8 @@
           <methods>
             <method name="parse_station_record" signature="" line-rate="1" branch-rate="0" complexity="0">
               <lines>
-                <line number="18" hits="279" branch="false"/>
-                <line number="19" hits="279" branch="false"/>
+                <line number="18" hits="281" branch="false"/>
+                <line number="19" hits="281" branch="false"/>
               </lines>
             </method>
             <method name="parse_station_record_set" signature="" line-rate="1" branch-rate="0" complexity="0">
@@ -112,7 +112,7 @@
             </method>
             <method name="parse_zipcode_record" signature="" line-rate="1" branch-rate="0" complexity="0">
               <lines>
-                <line number="54" hits="3246" branch="false"/>
+                <line number="54" hits="3254" branch="false"/>
               </lines>
             </method>
             <method name="parse_zipcode_record_set" signature="" line-rate="1" branch-rate="0" complexity="0">
@@ -152,14 +152,14 @@
             </method>
           </methods>
           <lines>
-            <line number="18" hits="279" branch="false"/>
-            <line number="19" hits="279" branch="false"/>
+            <line number="18" hits="281" branch="false"/>
+            <line number="19" hits="281" branch="false"/>
             <line number="34" hits="4" branch="false"/>
             <line number="35" hits="4" branch="false"/>
             <line number="37" hits="4" branch="false"/>
             <line number="38" hits="4" branch="false"/>
             <line number="39" hits="4" branch="false"/>
-            <line number="54" hits="3246" branch="false"/>
+            <line number="54" hits="3254" branch="false"/>
             <line number="69" hits="6" branch="false"/>
             <line number="70" hits="6" branch="false"/>
             <line number="72" hits="6" branch="false"/>
