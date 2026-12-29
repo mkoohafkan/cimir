@@ -1,6 +1,6 @@
 # Changelog
 
-## cimir 0.6-0 (2026-12-04)
+## cimir 0.6-0 (2026-12-28)
 
 This update addresses changes to the CIMIS REST API.
 
@@ -21,7 +21,7 @@ This update addresses changes to the CIMIS REST API.
 - Updated available CIMIS data items. “CIMIS ETo” daily and hourly data
   items have been removed from the CIMIS API (Use `day-asce-eto` or
   `hly-asce-eto` instead).
-- Added tests.
+- New test suite verifies correct implementation of CIMIS API examples.
 
 ## cimir 0.4-1 (2021-02-17)
 

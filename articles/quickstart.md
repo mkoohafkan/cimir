@@ -85,7 +85,7 @@ To get a list of station IDs, use
 ``` r
 
 cimis_station()
-#> # A tibble: 276 × 15
+#> # A tibble: 278 × 15
 #>    StationNbr Name        City  RegionalOffice County ConnectDate DisconnectDate
 #>    <chr>      <chr>       <chr> <chr>          <chr>  <date>      <date>        
 #>  1 1          Fresno/F.S… Fres… South Central… Fresno 1982-06-07  1988-09-25    
@@ -98,7 +98,7 @@ cimis_station()
 #>  8 8          Gerber      Gerb… Northern Regi… Tehama 1982-09-22  2014-08-14    
 #>  9 9          Lamont      LaMo… South Central… Kern   1982-09-29  1989-04-10    
 #> 10 10         Bakersfiel… Mett… South Central… Kern   1982-10-01  1986-04-16    
-#> # ℹ 266 more rows
+#> # ℹ 268 more rows
 #> # ℹ 8 more variables: IsActive <lgl>, IsEtoStation <lgl>, Elevation <chr>,
 #> #   GroundCover <chr>, HmsLatitude <chr>, HmsLongitude <chr>, ZipCodes <chr>,
 #> #   SitingDesc <chr>
@@ -112,7 +112,7 @@ particular zipcode (or spatial zipcode) via
 ``` r
 
 cimis_zipcode()
-#> # A tibble: 1,526 × 5
+#> # A tibble: 1,534 × 5
 #>    StationNbr ZipCode ConnectDate DisconnectDate IsActive
 #>         <int> <chr>   <date>      <date>         <lgl>   
 #>  1         99 90401   1992-12-11  2050-05-08     TRUE    
@@ -125,7 +125,7 @@ cimis_zipcode()
 #>  8         99 90408   1992-12-11  2050-05-08     TRUE    
 #>  9         99 90409   1992-12-11  2050-05-08     TRUE    
 #> 10         99 90410   1992-12-11  2050-05-08     TRUE    
-#> # ℹ 1,516 more rows
+#> # ℹ 1,524 more rows
 cimis_zipcode(type = "spatial")
 #> # A tibble: 1,715 × 4
 #>    ZipCode ConnectDate DisconnectDate IsActive
