@@ -193,7 +193,7 @@ test_that("cimis_data_by_address works", {
 
   addresses = c(
     "State Capitol" = "1315 10th Street Sacramento, CA 95814",
-    "Graumans Chinese Theatre" = "6925 Hollywood Boulevard, Los Angeles, CA 90028"
+    "Grauman's Chinese Theatre" = "6925 Hollywood Boulevard, Los Angeles, CA 90028"
   )
 
   result = cimis_data_by_address(
